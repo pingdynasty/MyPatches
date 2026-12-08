@@ -40,7 +40,7 @@ public:
   
   void SetHighPass(float freq, float res, float sampleRate)
   {
-      c = tan(float(M_PI) * freq / sampleRate);
+      c = tanf(float(M_PI) * freq / sampleRate);
 
       a1 = 1.0f / ( 1.0f + res * c + c * c);
       a2 = -2.0f * a1;
@@ -52,7 +52,7 @@ public:
   // peak filter
   void SetPeak(float freq, float res, float gain, float sampleRate)
   {
-      c = tan(float(M_PI) * freq / sampleRate);
+      c = tanf(float(M_PI) * freq / sampleRate);
       v = powf(10.0f,(gain / 20.0f));
 
       n = 1.0f / (1.0f + 1.0f / res * c + c * c);
