@@ -58,9 +58,9 @@ public:
     for(int i=0; i<size; ++i){
       float v = hzin.sampleToVolts(left[i]);
       float t = hzin.sampleToVolts(right[i]);
-      if(playing && t < 1.0){
+      if(playing && t < 1.0f){
 	playing = false;
-      }else if(!playing && t > 1.0){
+      }else if(!playing && t > 1.0f){
 	playing = true;
 	pos = 0;
       }

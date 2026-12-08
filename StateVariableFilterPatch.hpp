@@ -20,7 +20,7 @@ public:
   }
   void processAudio(AudioBuffer &buffer){
     float fc = getParameterValue(PARAMETER_A)*12000+20;
-    float q = getParameterValue(PARAMETER_B)*8+0.1;
+    float q = getParameterValue(PARAMETER_B)*8+0.1f;
     float gain = getParameterValue(PARAMETER_C)*60 - 30;
     int mode = getParameterValue(PARAMETER_D)*5;
     switch(mode){

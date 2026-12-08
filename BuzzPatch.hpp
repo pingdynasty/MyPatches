@@ -18,20 +18,20 @@ public:
   }
   void processAudio(AudioBuffer &buffer) {
     float freq1 = getParameterValue(PARAMETER_A)*(250-108)+108;
-    float shape1 = getParameterValue(PARAMETER_B)*1.8;
+    float shape1 = getParameterValue(PARAMETER_B)*1.8f;
     float freq2 = getParameterValue(PARAMETER_C)*(250-108)+108;
-    float shape2 = getParameterValue(PARAMETER_D)*1.8;
+    float shape2 = getParameterValue(PARAMETER_D)*1.8f;
     osc1.setFrequency(freq1);
     osc2.setFrequency(freq2);
-    if(shape1 > 1.0){
+    if(shape1 > 1.0f){
       osc1.setShape(1.0);
-      osc1.setPulseWidth(shape1/2.0);
+      osc1.setPulseWidth(shape1/2.0f);
     }else{
       osc1.setShape(shape1);
     }
-    if(shape2 > 1.0){
+    if(shape2 > 1.0f){
       osc2.setShape(1.0);
-      osc2.setPulseWidth(shape2/2.0);
+      osc2.setPulseWidth(shape2/2.0f);
     }else{
       osc2.setShape(shape2);
     }

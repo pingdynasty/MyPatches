@@ -28,13 +28,13 @@ public:
   ~AuditoryDistortionPatch(){
   }
   void processAudio(AudioBuffer& buf){
-    float freq = getParameterValue(PARAMETER_A)*6.0-3.0;
+    float freq = getParameterValue(PARAMETER_A)*6.0f-3.0f;
     float fundamental = getParameterValue(PARAMETER_B)*2;
     float fraction = getParameterValue(PARAMETER_B)*(TONES-1)+1;
     int tones = (int)fraction;
     fraction -= tones;
     // int tones = (int)(getParameterValue(PARAMETER_C)*TONES+1);
-    float amp = getParameterValue(PARAMETER_D)*4.0/TONES;
+    float amp = getParameterValue(PARAMETER_D)*4.0f/TONES;
     FloatArray left = buf.getSamples(LEFT_CHANNEL);
     FloatArray right = buf.getSamples(RIGHT_CHANNEL);
     hz.setTune(freq);

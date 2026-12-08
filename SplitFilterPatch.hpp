@@ -21,9 +21,9 @@ public:
     float fc = getParameterValue(PARAMETER_A);
     // fc = 0.25*powf(2, fc);
     float q = getParameterValue(PARAMETER_B);
-    float spread = getParameterValue(PARAMETER_C)*0.004 - 0.002;
+    float spread = getParameterValue(PARAMETER_C)*0.004f - 0.002f;
     spread = 0;
-    float gain = getParameterValue(PARAMETER_D)*2.0;
+    float gain = getParameterValue(PARAMETER_D)*2.0f;
     leftFilter->setHighPass((fc+spread)*getSampleRate()*0.5f, q); // 0..1 knob = fraction of Nyquist; filter wants Hz
     rightFilter->setLowPass((fc-spread)*getSampleRate()*0.5f, q);
     int size = buffer.getSize();

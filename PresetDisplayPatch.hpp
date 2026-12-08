@@ -9,7 +9,7 @@
 
 #define GREY 0xAAAA
 
-#define MINS_PER_PRESET 0.1
+#define MINS_PER_PRESET 0.1f
 #define MINS_IDLE_TIME 5
 
 // extern "C" {

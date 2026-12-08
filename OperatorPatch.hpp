@@ -111,12 +111,12 @@ public:
     ops[3].setFrequency(freq);
     ops[4].setFrequency(freq);
     ops[5].setFrequency(freq);
-    ops[2].index = 1.0-mix;
+    ops[2].index = 1.0f-mix;
     ops[5].index = mix;
-    ops[2].env.setAttack(attack*0.2);
-    ops[5].env.setAttack(attack*1.2);
-    ops[2].env.setRelease(release*1.3);
-    ops[5].env.setRelease(release*1.9);
+    ops[2].env.setAttack(attack*0.2f);
+    ops[5].env.setAttack(attack*1.2f);
+    ops[2].env.setRelease(release*1.3f);
+    ops[5].env.setRelease(release*1.9f);
   }
   float getNextSample(){
     return generate();
@@ -172,7 +172,7 @@ public:
   ~OperatorPatch(){
   }
   void processAudio(AudioBuffer &buffer) {
-    float fundamental = getParameterValue(PARAMETER_A)*5.0 - 1.0;
+    float fundamental = getParameterValue(PARAMETER_A)*5.0f - 1.0f;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     hz.setTune(fundamental);
     float freq = hz.getFrequency(0);

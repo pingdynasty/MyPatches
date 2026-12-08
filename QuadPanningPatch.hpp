@@ -59,7 +59,7 @@ public:
   }
   
   void processAudio(AudioBuffer &buffer){
-    lambda = getParameterValue(PARAMETER_E)*0.299+0.7;
+    lambda = getParameterValue(PARAMETER_E)*0.299f+0.7f;
 #ifdef POSITION_CARTESIAN
     float b = getParameterValue(PARAMETER_B)*1.998-0.999;
     float c = getParameterValue(PARAMETER_C)*1.998-0.999;
@@ -130,7 +130,7 @@ public:
     static float previousPar = -1;
     // const int numStates = numSources+3;
     const int numStates = numSources+1;
-    if(fabsf(par - previousPar) > 0.005){
+    if(fabsf(par - previousPar) > 0.005f){
       previousPar = par;
       unsigned int state = (int)(par * numStates);
       resetControlledSources();

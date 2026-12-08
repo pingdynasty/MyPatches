@@ -45,7 +45,7 @@ private:
   const float mul;
 public:
   HeptatonicPatch() :
-    mul(1.0/getSampleRate()){
+    mul(1.0f/getSampleRate()){
     registerParameter(PARAMETER_A, "Pitch");
     registerParameter(PARAMETER_B, "Tones");
     registerParameter(PARAMETER_C, "Mode");
@@ -68,8 +68,8 @@ public:
     return sine[index];
   }
   void processAudio(AudioBuffer& buf){
-    float pitch = getParameterValue(PARAMETER_A)*8.0-4.0;
-    float fraction = getParameterValue(PARAMETER_B)*TONES+1.0;
+    float pitch = getParameterValue(PARAMETER_A)*8.0f-4.0f;
+    float fraction = getParameterValue(PARAMETER_B)*TONES+1.0f;
     int mode = getParameterValue(PARAMETER_C)*HEPTATONIC_MODES;
     int scale = 0; // minor
     if(mode > 6){
@@ -77,7 +77,7 @@ public:
       mode = 13-mode;
     }
     float amp = getParameterValue(PARAMETER_D);
-    float portamento = getParameterValue(PARAMETER_E)*0.19+0.8;
+    float portamento = getParameterValue(PARAMETER_E)*0.19f+0.8f;
     int tones = (int)fraction;
     FloatArray left = buf.getSamples(LEFT_CHANNEL);
     FloatArray right = buf.getSamples(RIGHT_CHANNEL);
@@ -93,7 +93,7 @@ public:
       float tone = HEPTATONIC_TONES[scale][HEPTATONIC_SEQUENCE[t]+mode];
       inc[t].lambda = portamento;
       inc[t] = inc[0]*tone;
-      if(inc[t] >= 0.4)
+      if(inc[t] >= 0.4f)
 	gain[t] = 0.0f;
       else if(t == tones-1)
 	gain[t] = ((float)fraction-tones)*gain[0];
@@ -105,8 +105,8 @@ public:
       for(int t=0; t<tones; ++t){
 	left[i] += gain[t] * getWave(acc[t]);
         acc[t] += inc[t];
-	if(acc[t] > 1.0)
-	  acc[t] -= 1.0;
+	if(acc[t] > 1.0f)
+	  acc[t] -= 1.0f;
       }
     }
     right.copyFrom(left);

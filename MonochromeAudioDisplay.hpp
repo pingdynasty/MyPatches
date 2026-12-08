@@ -33,7 +33,7 @@ public:
       skip = size;
     if(writepos == 0 && tmode == TRIGGER_AUTO){
       // fast forward to trigger
-      while(skip < size && samples[skip] > triggerLevel-0.0001)
+      while(skip < size && samples[skip] > triggerLevel-0.0001f)
 	skip++;
       while(skip < size && samples[skip] < triggerLevel)
 	skip++;

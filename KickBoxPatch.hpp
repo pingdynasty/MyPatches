@@ -93,7 +93,7 @@ public:
   }
 
   void setParameters(float shape, float fc, float q, float attack, float release, float pb){
-    float freq = 440.0f*exp2f((midinote-69 + pb*2)/12.0);
+    float freq = 440.0f*exp2f((midinote-69 + pb*2)/12.0f);
     voice->setFrequency(freq);
     voice->setWaveshape(shape);
     voice->setFilter(fc, q);
@@ -129,16 +129,16 @@ public:
     // synth voice
     float shape = getParameterValue(PARAMETER_BA)*2;
     float df = getParameterValue(PARAMETER_B)*4;
-    float cutoff = getParameterValue(PARAMETER_C)*0.48 + 0.01;
-    float q = getParameterValue(PARAMETER_D)*3+0.75;
-    cutoff += getParameterValue(PARAMETER_F)*0.25; // MIDI CC1/Modulation
+    float cutoff = getParameterValue(PARAMETER_C)*0.48f + 0.01f;
+    float q = getParameterValue(PARAMETER_D)*3+0.75f;
+    cutoff += getParameterValue(PARAMETER_F)*0.25f; // MIDI CC1/Modulation
     float pitchbend = 0;//getParameterValue(PARAMETER_G); // MIDI Pitchbend
     int di = (int)df;
     float attack, release;
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s
@@ -163,7 +163,7 @@ public:
     float decay = getParameterValue(PARAMETER_F);
     float accent = 0.5;//getParameterValue(PARAMETER_BA);
     hat->setFrequency(tone);
-    hat->setFilter(getParameterValue(PARAMETER_E)*0.3 + 0.5);
+    hat->setFilter(getParameterValue(PARAMETER_E)*0.3f + 0.5f);
     hat->setDecay(decay);
     hat->setAccent(accent);
     tone = 20*exp2f(getParameterValue(PARAMETER_G)*4);
@@ -178,7 +178,7 @@ public:
     left.add(right);
     left.multiply(0.2);
     right.copyFrom(left);
-    setParameterValue(PARAMETER_AB, voice->getEnvelopeLevel()*0.5);
+    setParameterValue(PARAMETER_AB, voice->getEnvelopeLevel()*0.5f);
   
     // debugMessage("avg/max", right.getMean(), right.getMaxValue());
 
@@ -197,9 +197,9 @@ public:
     seq[4].calculate(steps, fills);
 
     uint8_t basenote = getParameterValue(PARAMETER_A)*80+20;
-    float tempo = getParameterValue(PARAMETER_BB)*16 + 0.5;
+    float tempo = getParameterValue(PARAMETER_BB)*16 + 0.5f;
     static float lfo0 = 0;
-    if(lfo0 > 1.0){
+    if(lfo0 > 1.0f){
       lfo0 = 0;
       int note = basenote;
       if(seq[1].next())
@@ -218,24 +218,24 @@ public:
     lfo0 += tempo * getBlockSize() / getSampleRate();
 
     static float lfo1 = 0;
-    if(lfo1 > 1.0){
+    if(lfo1 > 1.0f){
       lfo1 = 0;
     }else{
     }
     // lfo1 += 2 * getBlockSize() / getSampleRate();
-    tempo = getParameterValue(PARAMETER_BC)*4+0.01;
+    tempo = getParameterValue(PARAMETER_BC)*4+0.01f;
     lfo1 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AF, lfo1*0.4);
+    setParameterValue(PARAMETER_AF, lfo1*0.4f);
 
     static float lfo2 = 0;
-    if(lfo2 > 1.0){
+    if(lfo2 > 1.0f){
       lfo2 = 0;
     }else{
     }
     // lfo2 += 1 * getBlockSize() / getSampleRate();
-    tempo = getParameterValue(PARAMETER_BD)*4+0.01;
+    tempo = getParameterValue(PARAMETER_BD)*4+0.01f;
     lfo2 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AH, lfo2*0.4);
+    setParameterValue(PARAMETER_AH, lfo2*0.4f);
 
   }
 

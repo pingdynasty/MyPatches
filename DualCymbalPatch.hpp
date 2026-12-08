@@ -29,7 +29,7 @@ public:
   void processAudio(AudioBuffer& buffer){
     float tone = 60*powf(2, getParameterValue(PARAMETER_A)*6);
     float decay = getParameterValue(PARAMETER_B);
-    float fc = getParameterValue(PARAMETER_C)*0.498+0.01;
+    float fc = getParameterValue(PARAMETER_C)*0.498f+0.01f;
     float fm = getParameterValue(PARAMETER_D);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
@@ -41,7 +41,7 @@ public:
     cymbal[1]->setFilter(fc);
     cymbal[1]->setDecay(decay/4);
     cymbal[1]->setFmAmount(fm);
-    if(left.getMinValue() < -0.4){
+    if(left.getMinValue() < -0.4f){
       if(!(buttonstate & 0x02))
     	cymbal[0]->gate(true, left.getMinIndex());
       buttonstate |= 0x02;
@@ -50,7 +50,7 @@ public:
       	cymbal[0]->gate(false, 0);
       buttonstate &= ~0x02;
     }
-    if(right.getMinValue() < -0.4){
+    if(right.getMinValue() < -0.4f){
       if(!(buttonstate & 0x04))
     	cymbal[1]->trigger(true, right.getMinIndex());
       buttonstate |= 0x04;

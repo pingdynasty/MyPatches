@@ -33,7 +33,7 @@ public:
     x += speedx;
   }
   void serve(float speed){
-    if(x < 0.5){
+    if(x < 0.5f){
       x = RIGHT_GOAL - 4*radius;
       speedx = -speed;
     }else{
@@ -41,7 +41,7 @@ public:
       speedx = speed;
     }
     y = 0.5;
-    speedy *= 0.5;
+    speedy *= 0.5f;
     // speedy = 0.01 * randf()/scaleY;
     // serve_speed += 0.2/scaleX;
   };
@@ -68,7 +68,7 @@ public:
 	ball.speedx *= -1;
 	float angle = ball.y - (y + height/2);
 	// ball.speedy = clamp(angle / scaleY, -0.001, 0.001);
-	ball.speedy = 0.04 * angle;
+	ball.speedy = 0.04f * angle;
 	return true;
       }
     }
@@ -161,7 +161,7 @@ public:
     }
     setParameterValue(PARAMETER_F, ball.x);
     setParameterValue(PARAMETER_G, 1 - ball.y);
-    serve_speed = getParameterValue(PARAMETER_C)*0.0004*5+0.00001;
+    serve_speed = getParameterValue(PARAMETER_C)*0.0004f*5+0.00001f;
   }
 
   void processScreen(MonochromeScreenBuffer& screen){

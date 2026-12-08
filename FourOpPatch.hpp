@@ -346,7 +346,7 @@ public:
     return out;
   }
   void noteOn(uint16_t note, uint16_t velocity, uint16_t samples){
-    float freq = 440.0f*exp2f((note-69 + pb*2)/12.0);
+    float freq = 440.0f*exp2f((note-69 + pb*2)/12.0f);
     setFrequency(freq);
     gate(true, samples);
   }
@@ -380,12 +380,12 @@ public:
     registerParameter(PARAMETER_C, "Operator 3");
     registerParameter(PARAMETER_D, "Operator 4");
     lp = StereoBiquadFilter::create(getSampleRate(), 2);
-    lp->setLowPass(0.8*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
+    lp->setLowPass(0.8f*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
   }
   ~FourOpPatch(){
   }
   void processAudio(AudioBuffer &buffer) {
-    float fundamental = getParameterValue(PARAMETER_A)*5.0 - 1.0;
+    float fundamental = getParameterValue(PARAMETER_A)*5.0f - 1.0f;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     hz.setTune(fundamental);
     float freq = hz.getFrequency(0);

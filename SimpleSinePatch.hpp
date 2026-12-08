@@ -31,7 +31,7 @@ public:
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     debugMessage("min/mean/max", left.getMinValue(), left.getMean(), left.getMaxValue());
-    freq = getParameterValue(PARAMETER_A)*5.5+0.01;
+    freq = getParameterValue(PARAMETER_A)*5.5f+0.01f;
     float freq = getParameterValue(PARAMETER_A)*4-2;
     float gain = getParameterValue(PARAMETER_D)*2;
     float offset = 0.0;
@@ -41,8 +41,8 @@ public:
     float linc = frequency/(getSampleRate()/2);
     // float linc = frequency/48000;
     for(int n = 0; n<buffer.getSize(); n++){
-      left[n] = gain * sinf(M_PI*pos) + offset;
-      right[n] = gain * sinf(M_PI*pos) + offset;
+      left[n] = gain * sinf(float(M_PI)*pos) + offset;
+      right[n] = gain * sinf(float(M_PI)*pos) + offset;
       if((pos += linc) >= 1.0f)
     	pos -= 2.0f;
     }

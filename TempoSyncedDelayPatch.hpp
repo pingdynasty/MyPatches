@@ -66,13 +66,13 @@ public:
     int newDelayL = time*(delayBufferL->getSize()-1);
     int newDelayR = time*(delayBufferR->getSize()-1);
     float wet = getParameterValue(PARAMETER_D);
-    float dry = 1.0-wet;
+    float dry = 1.0f-wet;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     highpass->process(buffer, buffer);
     for(int n=0; n<size; n++){
       float x1 = n/(float)size;
-      float x0 = 1.0-x1;
+      float x0 = 1.0f-x1;
       float ldly = delayBufferL->read(delayL)*x0 + delayBufferL->read(newDelayL)*x1;
       float rdly = delayBufferR->read(delayR)*x0 + delayBufferR->read(newDelayR)*x1;
       // ping pong

@@ -33,8 +33,8 @@ public:
     eg[1]->setRelease(0.2f);
     bp = BiquadFilter::create(sr, 2);
     hp = BiquadFilter::create(sr, 2);
-    bp->setBandPass(0.6*sr*0.5f, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist to Hz
-    hp->setHighPass(0.6*sr*0.5f, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist to Hz
+    bp->setBandPass(0.6f*sr*0.5f, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist to Hz
+    hp->setHighPass(0.6f*sr*0.5f, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist to Hz
     osc[0]->setFrequency(835.34);
     osc[0]->setGain(2.5);
     osc[0]->setModulatorFrequency(310.47);
@@ -84,20 +84,20 @@ public:
   void trigger(bool state, int delay){
     eg[0]->trigger(state, delay);
     eg[1]->trigger(state, delay);
-    gain = accent * 0.6 + 0.7;
+    gain = accent * 0.6f + 0.7f;
   }
   void gate(bool state, int delay){
     eg[0]->trigger(state, delay);
     eg[1]->gate(state, delay);
-    gain = accent * 0.6 + 0.7;
+    gain = accent * 0.6f + 0.7f;
   }
   void setFrequency(float f){
     osc[0]->setFrequency(f*2);
     osc[1]->setFrequency(f*3);
     osc[2]->setFrequency(f*4);
-    osc[0]->setModulatorFrequency(f*2*0.93);
-    osc[1]->setModulatorFrequency(f*3*0.84);
-    osc[2]->setModulatorFrequency(f*4*1.33);
+    osc[0]->setModulatorFrequency(f*2*0.93f);
+    osc[1]->setModulatorFrequency(f*3*0.84f);
+    osc[2]->setModulatorFrequency(f*4*1.33f);
   }
   float getFrequency(){
     return osc[0]->getFrequency()/2;
@@ -114,14 +114,14 @@ public:
     osc[2]->reset();
   }
   void setFmAmount(float value){
-    osc[0]->setModulatorGain(value*0.1);
-    osc[1]->setModulatorGain(value*0.2);
-    osc[2]->setModulatorGain(value*0.4);
+    osc[0]->setModulatorGain(value*0.1f);
+    osc[1]->setModulatorGain(value*0.2f);
+    osc[2]->setModulatorGain(value*0.4f);
   }
   void setDecay(float d){
-    eg[0]->setDecay(d*0.5);
-    eg[1]->setDecay(d*0.25); 
-    eg[1]->setRelease(d*0.33);
+    eg[0]->setDecay(d*0.5f);
+    eg[1]->setDecay(d*0.25f); 
+    eg[1]->setRelease(d*0.33f);
  }
   void setFilter(float f){
     bp->setBandPass(f*fs*0.5f, FilterStage::BUTTERWORTH_Q); // f is a fraction of Nyquist; filter wants Hz

@@ -24,20 +24,20 @@ public:
     FloatArray::destroy(envelope);
   }
   void processAudio(AudioBuffer &buffer) {
-    float tune = getParameterValue(PARAMETER_A)*10.0 - 6.0;
+    float tune = getParameterValue(PARAMETER_A)*10.0f - 6.0f;
     float shape = getParameterValue(PARAMETER_B)*2;
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     float c = getParameterValue(PARAMETER_C);
-    if(c < 0.5){
-      env.setAttack((0.25-c*c));
+    if(c < 0.5f){
+      env.setAttack((0.25f-c*c));
       env.setRelease(0.0);
     }else{
       env.setAttack(0.0);
-      env.setRelease((c*c-0.25));
+      env.setRelease((c*c-0.25f));
     }
     env.trigger(isButtonPressed(PUSHBUTTON), getSamplesSinceButtonPressed(PUSHBUTTON));
     float gain = getParameterValue(PARAMETER_D)*2;
@@ -55,10 +55,10 @@ public:
     losc.generate(left);
     rosc.generate(right);
     env.getEnvelope(envelope);
-    if(gain < 1.0){
+    if(gain < 1.0f){
       envelope.multiply(gain);
     }else{
-      envelope.add(gain-1.0);
+      envelope.add(gain-1.0f);
     }
     left.multiply(envelope);
     right.multiply(envelope);

@@ -57,7 +57,7 @@ static const BusMessage cfg_default[] = {
 };
 
 float constexpr sqrtfNewtonRaphson(float x, float curr, float prev){
-  return curr == prev ? curr : sqrtfNewtonRaphson(x, 0.5 * (curr + x / curr), curr);
+  return curr == prev ? curr : sqrtfNewtonRaphson(x, 0.5f * (curr + x / curr), curr);
 }
 /**
  * Constexpr aproximation of the square root
@@ -250,15 +250,15 @@ public:
     // lfo
     lfo1->clock(getBlockSize());
     lfo2->clock(getBlockSize());
-    float lfo = lfo1->generate()*0.5+0.5;
+    float lfo = lfo1->generate()*0.5f+0.5f;
     fx->setModulation(lfo);
     setParameterValue(PARAMETER_F, lfo);
-    bool gate = lfo1->getPhase() < M_PI;
+    bool gate = lfo1->getPhase() < float(M_PI);
     setButton(BUTTON_B, gate);
     setButton(BUTTON_E, gate);
-    lfo = lfo2->generate()*0.5+0.5;
+    lfo = lfo2->generate()*0.5f+0.5f;
     setParameterValue(PARAMETER_G, lfo);
-    gate = lfo2->getPhase() < M_PI;
+    gate = lfo2->getPhase() < float(M_PI);
     setButton(BUTTON_C, gate);
     setButton(BUTTON_F, gate);
   }

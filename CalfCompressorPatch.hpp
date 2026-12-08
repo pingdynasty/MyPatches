@@ -193,9 +193,9 @@ public:
   }
 
   void processAudio(AudioBuffer &buffer){
-    params[0] = getParameterValue(PARAMETER_A) * (2000-0.01) + 0.01; // attack
-    params[1] = getParameterValue(PARAMETER_B) * (2000-0.01) + 0.01; // release
-    params[2] = getParameterValue(PARAMETER_C) * (1-0.000976563) + 0.000976563; // threshold
+    params[0] = getParameterValue(PARAMETER_A) * (2000-0.01f) + 0.01f; // attack
+    params[1] = getParameterValue(PARAMETER_B) * (2000-0.01f) + 0.01f; // release
+    params[2] = getParameterValue(PARAMETER_C) * (1-0.000976563f) + 0.000976563f; // threshold
     params[3] = getParameterValue(PARAMETER_D) * (20-1) + 1; // ratio
     
     compressor.set_params(params[0], params[1], params[2], params[3], 

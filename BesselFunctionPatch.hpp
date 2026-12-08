@@ -23,7 +23,7 @@ public:
     y0 = 0;
   }
   void processAudio(AudioBuffer &buffer){
-    float rate = (getParameterValue(PARAMETER_A))*0.8;
+    float rate = (getParameterValue(PARAMETER_A))*0.8f;
     float range = getParameterValue(PARAMETER_B)*10000+10;
     float gain = getParameterValue(PARAMETER_D)*10;
     if(isButtonPressed(RED_BUTTON))
@@ -33,13 +33,13 @@ public:
     int size = buffer.getSize();
     for(int i=0; i<size; i+=4){
       float f = gain*j1f(x);
-      right[i] = f*0.25 + y0*0.75;
-      right[i+1] = f*0.5 + y0*0.5;
-      right[i+2] = f*0.75 + y0*0.25;
+      right[i] = f*0.25f + y0*0.75f;
+      right[i+1] = f*0.5f + y0*0.5f;
+      right[i+2] = f*0.75f + y0*0.25f;
       right[i+3] = f;
       y0 = f;
       x += rate;
-      if(x > range && abs(f) < 0.01)
+      if(x > range && abs(f) < 0.01f)
 	x *= -1;
     }
     left.multiply(right);

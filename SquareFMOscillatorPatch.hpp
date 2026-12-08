@@ -17,14 +17,14 @@ public:
     registerParameter(PARAMETER_D, "Gain");
   }
   void processAudio(AudioBuffer &buffer) {
-    float tune = getParameterValue(PARAMETER_A)*10.0 - 2.0;
-    float index = getParameterValue(PARAMETER_C)*0.2;
+    float tune = getParameterValue(PARAMETER_A)*10.0f - 2.0f;
+    float index = getParameterValue(PARAMETER_C)*0.2f;
     float gain = getParameterValue(PARAMETER_D);
     float fm = getParameterValue(PARAMETER_B);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     hz.setTune(tune);
     float freq = hz.getFrequency(left[0]);
-    fm *=  0.5 * freq;
+    fm *=  0.5f * freq;
     osc.setFrequency(freq);
     osc.setGain(gain);
     osc.setModulatorFrequency(fm);

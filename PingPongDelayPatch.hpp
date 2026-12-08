@@ -32,13 +32,13 @@ public:
     StereoBiquadFilter::destroy(lowpass);
   }
   void processAudio(AudioBuffer &buffer){
-    float ping = 0.01+0.99*getParameterValue(PARAMETER_A);
-    float pong = 0.01+0.99*getParameterValue(PARAMETER_B);
+    float ping = 0.01f+0.99f*getParameterValue(PARAMETER_A);
+    float pong = 0.01f+0.99f*getParameterValue(PARAMETER_B);
     float feedback = getParameterValue(PARAMETER_C);
     int newDelayL = ping*(delayBufferL->getSize()-1);
     int newDelayR = pong*(delayBufferR->getSize()-1);
     float wet = getParameterValue(PARAMETER_D);
-    float dry = 1.0-wet;
+    float dry = 1.0f-wet;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     int size = buffer.getSize();

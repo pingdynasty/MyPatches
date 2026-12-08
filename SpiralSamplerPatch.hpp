@@ -17,7 +17,7 @@ static const int TRIGGER_LIMIT = (1<<17);
     return y1 + (y2 - y1) * mu;
   }
   static float CosineInterpolate(float y1, float y2, float mu){
-    float mu2 = (1-cosf(mu*M_PI))/2;
+    float mu2 = (1-cosf(mu*float(M_PI)))/2;
     return y1*(1-mu2)+y2*mu2;
   }
   /**
@@ -36,9 +36,9 @@ static const int TRIGGER_LIMIT = (1<<17);
     // use Catmull-Rom splines:
     // take the slope between the previous point and the next as the derivative at the current point
    float mu2 = mu*mu;
-   float a0 = -0.5*y0 + 1.5*y1 - 1.5*y2 + 0.5*y3;
-   float a1 = y0 - 2.5*y1 + 2*y2 - 0.5*y3;
-   float a2 = -0.5*y0 + 0.5*y2;
+   float a0 = -0.5f*y0 + 1.5f*y1 - 1.5f*y2 + 0.5f*y3;
+   float a1 = y0 - 2.5f*y1 + 2*y2 - 0.5f*y3;
+   float a2 = -0.5f*y0 + 0.5f*y2;
    float a3 = y1;
    return a0*mu*mu2+a1*mu2+a2*mu+a3;
   }
@@ -70,10 +70,10 @@ static const int TRIGGER_LIMIT = (1<<17);
 // three-point cubic interpolation of point between y1 and y2
 // ref: http://www.ebyte.it/library/codesnippets/P3Interpolation.html
 static float CubicInterpolate(float y0, float y1, float y2, float mu){
-  float d1 = 0.5*(y2-y0);
+  float d1 = 0.5f*(y2-y0);
   float d2 = y2-y1+y0-y1;
   float dx = mu;
-  return y1 + dx*(d1+0.5*d2*dx);
+  return y1 + dx*(d1+0.5f*d2*dx);
 }
 
 class SamplerVoice : public AbstractSynth {
@@ -134,7 +134,7 @@ public:
       break;
     case 2: // s/l
       attack = df + tmin;
-      release = 1.0 + tmin;
+      release = 1.0f + tmin;
       break;
       // l/l
     }
@@ -206,7 +206,7 @@ private:
 public:
 
   SpiralSamplerPatch() :
-    tempo1(getSampleRate()*0.5), tempo2(getSampleRate()*0.25) {
+    tempo1(getSampleRate()*0.5f), tempo2(getSampleRate()*0.25f) {
     registerParameter(PARAMETER_A, "Frequency");
     setParameterValue(PARAMETER_A, 0.8);
     registerParameter(PARAMETER_AB, "Decay");
@@ -338,13 +338,13 @@ public:
     tempo2.clock(getBlockSize());
     float rate = getSampleRate()/tempo1.getSamples();
     lfo1->setFrequency(rate);
-    setParameterValue(PARAMETER_F, lfo1->generate()*0.5+0.5);
-    setButton(BUTTON_E, lfo1->getPhase() < M_PI);
+    setParameterValue(PARAMETER_F, lfo1->generate()*0.5f+0.5f);
+    setButton(BUTTON_E, lfo1->getPhase() < float(M_PI));
     rate = getSampleRate()/tempo2.getSamples();
     lfo2->setFrequency(rate);
     // setParameterValue(PARAMETER_G, lfo2->generate()*0.5+0.5);
     setParameterValue(PARAMETER_G, lfo2->generate());
-    setButton(BUTTON_F, lfo2->getPhase() < M_PI);
+    setButton(BUTTON_F, lfo2->getPhase() < float(M_PI));
 }
 };
 

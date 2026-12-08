@@ -24,7 +24,7 @@ private:
   // PatchParameter* portamento;
 public:
   SineStormPatch() :
-    mul(1.0/getSampleRate()){
+    mul(1.0f/getSampleRate()){
     registerParameter(PARAMETER_A, "Pitch");
     registerParameter(PARAMETER_B, "Tones");
     registerParameter(PARAMETER_C, "Spread");
@@ -69,11 +69,11 @@ public:
     return sine[index];
   }
   void processAudio(AudioBuffer& buf){
-    float freq = getParameterValue(PARAMETER_A)*8.0-4.0;
-    float fraction = getParameterValue(PARAMETER_B)*(TONES-1)+1.0;
-    float spread = getParameterValue(PARAMETER_C)*2.0+1.0;
-    float amp = getParameterValue(PARAMETER_D)*2.0;
-    float portamento = getParameterValue(PARAMETER_E)*0.19+0.8;
+    float freq = getParameterValue(PARAMETER_A)*8.0f-4.0f;
+    float fraction = getParameterValue(PARAMETER_B)*(TONES-1)+1.0f;
+    float spread = getParameterValue(PARAMETER_C)*2.0f+1.0f;
+    float amp = getParameterValue(PARAMETER_D)*2.0f;
+    float portamento = getParameterValue(PARAMETER_E)*0.19f+0.8f;
     int tones = (int)fraction;
     // int tones = (int)fraction->getValue();
     FloatArray left = buf.getSamples(LEFT_CHANNEL);
@@ -86,7 +86,7 @@ public:
     for(int t=1; t<tones; ++t){
       inc[t].lambda = portamento;
       inc[t] = inc[t-1]*spread;
-      if(inc[t] >= 0.4)
+      if(inc[t] >= 0.4f)
 	gain[t] = 0.0f;
       else if(t == tones-1)
 	gain[t] = ((float)fraction-tones)*gain[0];
@@ -98,8 +98,8 @@ public:
       for(int t=0; t<tones; ++t){
 	left[i] += gain[t] * getWave(acc[t]);
         acc[t] += inc[t];
-	if(acc[t] > 1.0)
-	  acc[t] -= 1.0;
+	if(acc[t] > 1.0f)
+	  acc[t] -= 1.0f;
       }
     }
     right.copyFrom(left);

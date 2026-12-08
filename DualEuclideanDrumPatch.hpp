@@ -87,7 +87,7 @@ public:
     float decay = getParameterValue(PARAMETER_B);
     float accent = 0.5;//getParameterValue(PARAMETER_BA);
     hat->setFrequency(tone);
-    hat->setFilter(getParameterValue(PARAMETER_A)*0.3 + 0.5);
+    hat->setFilter(getParameterValue(PARAMETER_A)*0.3f + 0.5f);
     hat->setDecay(decay);
     hat->setAccent(accent);
     tone = 20*exp2f(getParameterValue(PARAMETER_C)*4);

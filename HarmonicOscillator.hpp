@@ -81,7 +81,7 @@ public:
     float exp, x;
     for(int lpoint=0; lpoint < samples; ++lpoint){
       x = ((float)lpoint+1) / HalfSize - HALFd;
-      exp = expf(-x * x / 2.0);
+      exp = expf(-x * x / 2.0f);
       for(int jquant=0; jquant < Nstate; jquant++)
 	PsiArray[lpoint][jquant] = PSI_n_form(x, jquant, exp);                    
     }
@@ -132,9 +132,9 @@ public:
     float Im = 0;
     for(int i=0;i<Nstate;i++){
       Cn = aryCn[i];
-      if(Cn>0.0){
-	Re += cosf((i-0.5)*t)*Cn*PsiArray[x][i];
-	Im += sinf((i-0.5)*t)*Cn*PsiArray[x][i];
+      if(Cn>0.0f){
+	Re += cosf((i-0.5f)*t)*Cn*PsiArray[x][i];
+	Im += sinf((i-0.5f)*t)*Cn*PsiArray[x][i];
       }
     }
     return Re*Re + Im*Im;
@@ -263,8 +263,8 @@ public:
 
   void increment(){
     t += dt;
-    if(t > 2*M_PI)
-      t -= 2*M_PI;
+    if(t > 2*float(M_PI))
+      t -= 2*float(M_PI);
   }
 
   float getTime(){
@@ -272,7 +272,7 @@ public:
   }
 
   void setTimeStep(float value){
-    dt = value * 0.1;
+    dt = value * 0.1f;
   }
 
   float getTimeStep(){

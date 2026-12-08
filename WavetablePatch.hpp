@@ -28,7 +28,7 @@ public:
 	waves[0][y][i] = i/WAVETABLE_SIZE;
     for(int y=0; y<3; ++y)
       for(int i=0; i<WAVETABLE_SIZE; ++i)
-	waves[1][y][i] = sinf(2.0*M_PI*i/(float)WAVETABLE_SIZE);
+	waves[1][y][i] = sinf(2.0f*float(M_PI)*i/(float)WAVETABLE_SIZE);
     for(int y=0; y<3; ++y)
       for(int i=0; i<WAVETABLE_SIZE; ++i)
 	waves[2][y][i] = (WAVETABLE_SIZE-i)/WAVETABLE_SIZE;
@@ -44,10 +44,10 @@ public:
     int yLow = floor(y);
     int yHigh = ceil(y);
     // calculate distance multipliers
-    float x0y0 = 1.0 - sqrtf((x-xLow)*(x-xLow) + (y-yLow)*(y-yLow))*invSqrt2;
-    float x0y1 = 1.0 - sqrtf((x-xLow)*(x-xLow) + (yHigh-y)*(yHigh-y))*invSqrt2;
-    float x1y0 = 1.0 - sqrtf((xHigh-x)*(xHigh-x) + (y-yLow)*(y-yLow))*invSqrt2;
-    float x1y1 = 1.0 - sqrtf((xHigh-x)*(xHigh-x) + (yHigh-y)*(yHigh-y))*invSqrt2;
+    float x0y0 = 1.0f - sqrtf((x-xLow)*(x-xLow) + (y-yLow)*(y-yLow))*invSqrt2;
+    float x0y1 = 1.0f - sqrtf((x-xLow)*(x-xLow) + (yHigh-y)*(yHigh-y))*invSqrt2;
+    float x1y0 = 1.0f - sqrtf((xHigh-x)*(xHigh-x) + (y-yLow)*(y-yLow))*invSqrt2;
+    float x1y1 = 1.0f - sqrtf((xHigh-x)*(xHigh-x) + (yHigh-y)*(yHigh-y))*invSqrt2;
     float* cvExp = buffer.getSamples(0);
     float* cvLin = buffer.getSamples(1);
     float* out = buffer.getSamples(0);

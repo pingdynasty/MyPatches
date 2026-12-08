@@ -19,7 +19,7 @@ private:
   StereoBiquadFilter* lowpass;
 public:
   WobbleDelayPatch() : 
-    mul(2*M_PI/getSampleRate()),
+    mul(2*float(M_PI)/getSampleRate()),
     delay(0), 
     tempo(getSampleRate()*60/120),
     lfophase(0)
@@ -50,7 +50,7 @@ public:
   void processAudio(AudioBuffer &buffer){
     float feedback = getParameterValue(PARAMETER_A);
     float rate = getParameterValue(PARAMETER_B) * 10 * mul;
-    float depth = getParameterValue(PARAMETER_C) * 60.0;
+    float depth = getParameterValue(PARAMETER_C) * 60.0f;
     float wet = getParameterValue(PARAMETER_D);
     float time = tempo.getPeriod();
     float delayL = time*(delayBufferL->getSize()-1);
@@ -64,8 +64,8 @@ public:
       left[n] = process(left[n], delayBufferL, delayL+lfo*depth, feedback, wet);
       right[n] = process(right[n], delayBufferR, delayR-lfo*depth, feedback, wet);
       lfophase += rate;
-      if(lfophase > 2*M_PI)
-	lfophase -= 4*M_PI;
+      if(lfophase > 2*float(M_PI))
+	lfophase -= 4*float(M_PI);
     }
     lowpass->process(buffer, buffer);
   }

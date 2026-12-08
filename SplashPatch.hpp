@@ -41,7 +41,7 @@ public:
     // float a = getParameterValue(PARAMETER_A);
     // ypos = clamp(a * bmp->getHeight(), 0.0f, bmp->getHeight()-1.0f);
 
-    float rate = 200*(getParameterValue(PARAMETER_A)-0.5)/getBlockRate();
+    float rate = 200*(getParameterValue(PARAMETER_A)-0.5f)/getBlockRate();
     // float rate = 100/getBlockRate();
     ypos += rate;
     ypos = getParameterValue(PARAMETER_B) * height;

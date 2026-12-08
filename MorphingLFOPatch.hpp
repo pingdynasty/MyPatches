@@ -56,12 +56,12 @@ public:
     lfo->morph(shape);
     lfo->clock(getBlockSize());
     lfo->adjustSpeed(speed);
-    float output = lfo->generate() * 0.5 + 0.5;
+    float output = lfo->generate() * 0.5f + 0.5f;
     setParameterValue(PARAMETER_F, output);
     setParameterValue(PARAMETER_G, 1 - output);
     shape *= MorphingLFO::NOF_SHAPES - 1;
     debugMessage("shape/fmod/rem", shape, fmodf(shape, 1), remainderf(shape, 1));
-    if(abs(remainderf(shape, 1)) < 0.06){
+    if(abs(remainderf(shape, 1)) < 0.06f){
       setButton(GREEN_BUTTON, 4096 * output);
     }else{
       setButton(RED_BUTTON, 4096 * output);

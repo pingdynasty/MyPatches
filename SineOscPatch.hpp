@@ -30,7 +30,7 @@ public:
     osc = SineOscillator::create(getSampleRate());
   }
   void processAudio(AudioBuffer &buffer) {
-    tune = getParameterValue(PARAMETER_A)*2.0-1.0;
+    tune = getParameterValue(PARAMETER_A)*2.0f-1.0f;
     octave = round(getParameterValue(PARAMETER_B)*8)-4;
     gain = getParameterValue(PARAMETER_D);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
@@ -40,7 +40,7 @@ public:
       float frequency = hz.getFrequency(left[n]);
       osc->setFrequency(frequency);
       float amp = hz.sampleToVolts(right[n]);
-      amp = gain + amp*amp*0.05;
+      amp = gain + amp*amp*0.05f;
       left[n] = amp*osc->generate();
     }
     right.copyFrom(left);

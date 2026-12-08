@@ -122,7 +122,7 @@ public:
     AW * me = this;
     float lfo;
     float_complex outc;
-    float lfoskip = me->freq * 2 * M_PI / me->samplerate;
+    float lfoskip = me->freq * 2 * float(M_PI) / me->samplerate;
 
     for(unsigned int i=0; i<samplecount; ++i) {
       if ((me->t++ % LFO_SKIPSAMPLES) == 0) {
@@ -145,7 +145,7 @@ public:
     AW * me = (AW *)this;
     float lfo;
     float_complex outc;
-    float lfoskip = me->freq * 2 * M_PI / me->samplerate;
+    float lfoskip = me->freq * 2 * float(M_PI) / me->samplerate;
 
     for(unsigned int i=0; i<samplecount; ++i) {
       if ((me->t++ % LFO_SKIPSAMPLES) == 0) {
@@ -207,7 +207,7 @@ public:
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     freq = getParameterValue(PARAMETER_A);
     delay = getParameterValue(PARAMETER_B)*(MAX_DELAY-5) + 5; // 5 to 50
-    feedback = getParameterValue(PARAMETER_C)*0.9;
+    feedback = getParameterValue(PARAMETER_C)*0.9f;
     float mix = getParameterValue(PARAMETER_D);
     phase = getParameterValue(PARAMETER_E);
     aw.startphase = phase;

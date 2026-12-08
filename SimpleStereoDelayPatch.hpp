@@ -52,7 +52,7 @@ public:
   }
   void processAudio(AudioBuffer &buffer){
     float gain = getParameterValue(PARAMETER_C)*2;
-    float delayTime = 0.05+0.95*getParameterValue(PARAMETER_A);
+    float delayTime = 0.05f+0.95f*getParameterValue(PARAMETER_A);
     float feedback  = getParameterValue(PARAMETER_B);
     int32_t newDelay;
     newDelay = alpha*delayTime*(delayBufferL.getSize()-1) + (1-alpha)*delay; // Smoothing

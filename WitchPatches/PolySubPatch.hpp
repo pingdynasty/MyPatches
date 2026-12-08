@@ -45,7 +45,7 @@ public:
     mod1 = modulation;
   }
   void setPressure(float modulation){
-    mod2 = modulation*0.5;
+    mod2 = modulation*0.5f;
   }
   void setFrequency(float freq){
     osc.setFrequency(freq);
@@ -57,15 +57,15 @@ public:
   }
   void setWaveshape(float shape){
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     osc.setShape(shape);
     osc.setPulseWidth(pw);
   }
   void setGain(float gain){
-    this->gain = gain*GAINFACTOR*0.6;
+    this->gain = gain*GAINFACTOR*0.6f;
   }
   void trigger(){
     env->trigger();
@@ -78,14 +78,14 @@ public:
   float generate(){
     filter->setLowPass(fc, q);
     osc.setShape(waveshape);
-    return filter->process(osc.generate())*gain*(1-q*0.2)*env->generate();
+    return filter->process(osc.generate())*gain*(1-q*0.2f)*env->generate();
   }
   void generate(FloatArray samples){
     filter->setLowPass(fc, q);
     osc.setShape(waveshape);
     osc.generate(samples);
     filter->process(samples);
-    samples.multiply(gain*(1-q*0.2)); // gain compensation for high q
+    samples.multiply(gain*(1-q*0.2f)); // gain compensation for high q
     env->process(samples, samples);
   }
 
@@ -94,7 +94,7 @@ public:
   float process(float input){
     filter->setLowPass(fc, q);
     osc.setShape(waveshape);
-    return filter->process(osc.generate(input))*gain*(1-q*0.2)*env->generate();
+    return filter->process(osc.generate(input))*gain*(1-q*0.2f)*env->generate();
   }
   void process(FloatArray fm, FloatArray output){
     filter->setLowPass(fc, q);
@@ -102,7 +102,7 @@ public:
     // osc.generate(output);
     osc.generate(output, fm);
     filter->process(output);
-    output.multiply(gain*(1-q*0.2)); // gain compensation for high q
+    output.multiply(gain*(1-q*0.2f)); // gain compensation for high q
     env->process(output, output);
   }
 
@@ -115,7 +115,7 @@ public:
       fc = (value*value*8000+400)*(1+mod1);
       break;
     case PARAMETER_FILTER_RESONANCE:
-      q = value*3+0.707;
+      q = value*3+0.707f;
       break;
     case PARAMETER_ENVELOPE:
       env->adjust(value);

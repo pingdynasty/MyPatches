@@ -5,7 +5,7 @@
 
 //#define _LISTEN // for test purposes
 #define CYCLES_6 6
-#define MPY_FACTOR CYCLES_6 * M_PI
+#define MPY_FACTOR CYCLES_6 * float(M_PI)
 #define QFactor 0.7071f // butterworth
 // #define QFactor 0.9565f // Chebychev
 #define QFactor_1 0.5412f // Q factors for two cascaded butterworth filters
@@ -29,7 +29,7 @@ private:
 public: 
   void SetLowPass(float freq, float res, float sampleRate)
   {
-      c = 1.0 / tan(M_PI * freq / sampleRate);
+      c = 1.0f / tanf(float(M_PI) * freq / sampleRate);
 
       a1 = 1.0f / ( 1.0f + res * c + c * c);
       a2 = 2.0f * a1;
@@ -40,7 +40,7 @@ public:
   
   void SetHighPass(float freq, float res, float sampleRate)
   {
-      c = tan(M_PI * freq / sampleRate);
+      c = tan(float(M_PI) * freq / sampleRate);
 
       a1 = 1.0f / ( 1.0f + res * c + c * c);
       a2 = -2.0f * a1;
@@ -52,7 +52,7 @@ public:
   // peak filter
   void SetPeak(float freq, float res, float gain, float sampleRate)
   {
-      c = tan(M_PI * freq / sampleRate);
+      c = tan(float(M_PI) * freq / sampleRate);
       v = powf(10.0f,(gain / 20.0f));
 
       n = 1.0f / (1.0f + 1.0f / res * c + c * c);
@@ -206,9 +206,9 @@ public:
   
   float clip(float in) // general purpose clipping function
   {
-     if (in >= 1.0)
+     if (in >= 1.0f)
         return 0.99999999;
-     else if (in < -1.0)
+     else if (in < -1.0f)
         return -1.0;
      return in;
   }

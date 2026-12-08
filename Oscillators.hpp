@@ -33,11 +33,11 @@ public:
     return incr[0]*fs;
   }   
   void setPhase(float ph){
-    phase[0] = ph/(2*M_PI);
+    phase[0] = ph/(2*float(M_PI));
   }
   float getPhase(){
     // return phase 0 to 2*pi
-    return phase[0]*2*M_PI;
+    return phase[0]*2*float(M_PI);
   }
   void setGain(float value){
     sample[0] = copysignf(value, sample[0]);
@@ -55,12 +55,12 @@ public:
   float generate(){
     phase[0] += incr[0] + sample[1];
     phase[1] += incr[1];
-    if(phase[0] >= 1.0){
-      phase[0] -= 1.0;
+    if(phase[0] >= 1.0f){
+      phase[0] -= 1.0f;
       sample[0] *= -1;
     }
-    if(phase[1] >= 1.0){
-      phase[1] -= 1.0;
+    if(phase[1] >= 1.0f){
+      phase[1] -= 1.0f;
       sample[1] *= -1;
     }
     return sample[0];

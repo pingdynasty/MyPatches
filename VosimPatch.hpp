@@ -20,9 +20,9 @@ public:
     VosimOscillator::destroy(osc);
   }
   void processAudio(AudioBuffer &buffer) {
-    float tune = getParameterValue(PARAMETER_A)*10.0 - 6.0;
-    float f1 = getParameterValue(PARAMETER_B)*8.0 - 4.0;
-    float f2 = getParameterValue(PARAMETER_C)+1.0;
+    float tune = getParameterValue(PARAMETER_A)*10.0f - 6.0f;
+    float f1 = getParameterValue(PARAMETER_B)*8.0f - 4.0f;
+    float f2 = getParameterValue(PARAMETER_C)+1.0f;
     float gain = getParameterValue(PARAMETER_D)*2;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(LEFT_CHANNEL);

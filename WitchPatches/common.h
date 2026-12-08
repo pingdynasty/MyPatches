@@ -10,15 +10,15 @@
 #if VOICES == 1
 #define GAINFACTOR 1
 #elif VOICES == 2
-#define GAINFACTOR 0.70
+#define GAINFACTOR 0.70f
 #elif VOICES <= 4
-#define GAINFACTOR 0.5
+#define GAINFACTOR 0.5f
 #elif VOICES <= 6
-#define GAINFACTOR 0.4
+#define GAINFACTOR 0.4f
 #elif VOICES <= 8
-#define GAINFACTOR 0.35
+#define GAINFACTOR 0.35f
 #else
-#define GAINFACTOR 0.25
+#define GAINFACTOR 0.25f
 #endif
 
 #define BUTTON_VELOCITY 100
