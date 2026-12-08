@@ -120,27 +120,27 @@ public:
 
   void processAudio(AudioBuffer& buf){
     semitone = getParameterValue(PARAMETER_A)*56-56;
-    float freq = round(semitone+centernote)/12 + getParameterValue(PARAMETER_B)/6;
+    float freq = roundf(semitone+centernote)/12 + getParameterValue(PARAMETER_B)/6;
     float centre = getParameterValue(PARAMETER_C)*(TONES-1);
     float a, r;
     float d = getParameterValue(PARAMETER_D);
-    if(d < 0.20){       /* //.\\ */
+    if(d < 0.20f){       /* //.\\ */
       a = 1-d*5;
       r = 1;
-    }else if(d < 0.45){ /* --.\\ */
+    }else if(d < 0.45f){ /* --.\\ */
       a = 0;
-      r = 1-(d-0.20)*4;
-    }else if(d < 0.55){ /* --.-- */
+      r = 1-(d-0.20f)*4;
+    }else if(d < 0.55f){ /* --.-- */
       a = 0;
       r = 0;
-    }else if(d < 0.80){ /* --.-- */
-      a = (d-0.55)*4;
+    }else if(d < 0.80f){ /* --.-- */
+      a = (d-0.55f)*4;
       r = 0;
     }else{              /* //.-- */      
       a = 1;
-      r = (d-0.80)*5;      
+      r = (d-0.80f)*5;      
     }                   /* //.\\ */
-    float fm = getParameterValue(PARAMETER_E)*0.2;
+    float fm = getParameterValue(PARAMETER_E)*0.2f;
     FloatArray left = buf.getSamples(LEFT_CHANNEL);
     FloatArray right = buf.getSamples(RIGHT_CHANNEL);
     hz.setTune(freq);

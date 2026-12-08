@@ -251,7 +251,7 @@ public:
     // add a little oscillation
     osc.setFrequency(voltsOut.noteToHertz(in.note+round(getParameterValue(PARAMETER_C)*24)-12));
     osc.getSamples(fm);
-    fm.multiply(getParameterValue(PARAMETER_D)*0.2);
+    fm.multiply(getParameterValue(PARAMETER_D)*0.2f);
     left.add(fm);
   }
 };

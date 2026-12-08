@@ -81,15 +81,15 @@ public:
     // float df = shape - di;
     int di;
     float df;
-    if(shape < 0.3){
+    if(shape < 0.3f){
       di = 0;
-      df = shape/0.3;
-    }else if(shape >= 0.7){
+      df = shape/0.3f;
+    }else if(shape >= 0.7f){
       di = 2;
-      df = (shape - 0.7)/0.3;
+      df = (shape - 0.7f)/0.3f;
     }else{
       di = 1;
-      df = (shape - 0.3)/(0.7 - 0.3);
+      df = (shape - 0.3f)/(0.7f - 0.3f);
     }
     float attack, release;
     switch(di){
@@ -161,7 +161,7 @@ public:
   }
   void setDelay(float delay_samples){
     left_delay->setDelay(delay_samples);
-    right_delay->setDelay(delay_samples*1.5);
+    right_delay->setDelay(delay_samples*1.5f);
   }
   void setMix(float mix){
     delaymix->setMix(mix);
@@ -300,7 +300,7 @@ public:
     // Bilinear Transform
     float c = 2*fs; // c=2/T
     float cc = c*c; // cc=c^2;
-    float value = 0.5-tone;
+    float value = 0.5f-tone;
     float gain = 3*(value>=0 ? value: -value ); //gain=3*(abs(0.5-tone));
     gain = exp10f(gain/20); // from dB to linear
     float A0=a0 + a1*c + a2*cc;
@@ -350,10 +350,10 @@ public:
   WaveMultiplierProcessor() {
     for(size_t i=0; i<WAVETABLE_SIZE; ++i)
       // wavetable[i] = 2.0f*i/WAVETABLE_SIZE - 1.0f; // tri
-      wavetable[i] = sinf(2.0f*M_PI*i/WAVETABLE_SIZE); // sine
+      wavetable[i] = sinf(2.0f*float(M_PI)*i/WAVETABLE_SIZE); // sine
   }
   void setEffect(float value){
-    multiplier = value*1.5 + 0.5;
+    multiplier = value*1.5f + 0.5f;
     // multiplier = 0.25 + value*2.75;
   }
   void setModulation(float value){
@@ -498,8 +498,8 @@ protected:
 public:
   void setDelay(float value){
       // phaser.setDelay(value*0.04833+0.01833); // range: 440/(sr/2) to 1600/(sr/2)
-    phaser_left.setDelay(value*0.04+0.02);
-    phaser_right.setDelay(value*0.05+0.018);
+    phaser_left.setDelay(value*0.04f+0.02f);
+    phaser_right.setDelay(value*0.05f+0.018f);
   }
   void process(AudioBuffer& input, AudioBuffer& output){
     phaser_left.process(input.getSamples(LEFT_CHANNEL), output.getSamples(LEFT_CHANNEL));
@@ -584,7 +584,7 @@ public:
     gain = max(1-value, 0.5f);
   }
   void setModulation(float value){
-    setOffset(value*(drive-1)*0.1);
+    setOffset(value*(drive-1)*0.1f);
   }
   void process(AudioBuffer& input, AudioBuffer& output){
     StereoOverdriveProcessor::process(input, output);
@@ -650,14 +650,14 @@ public:
     filter->process(input, *buffer);
     bufferL->write(bufL.getData(), len);
     bufferR->write(bufR.getData(), len);
-    float ph = spread*0.25;
+    float ph = spread*0.25f;
     for(size_t i=0; i<taps; ++i){
       FloatArray bufL = buffer->getSamples(LEFT_CHANNEL+i*2);
       FloatArray bufR = buffer->getSamples(RIGHT_CHANNEL+i*2);
-      float index = delay + ph*depth + spread*i*1.7;
+      float index = delay + ph*depth + spread*i*1.7f;
       bufferL->delay(bufL.getData(), bufL.getSize(), delay_times[i*2], index);
       delay_times[i*2] = index;
-      index = delay + ph*depth - spread*i*2.3;
+      index = delay + ph*depth - spread*i*2.3f;
       bufferR->delay(bufR.getData(), bufR.getSize(), delay_times[i*2+1], index);
       delay_times[i*2+1] = index;
     }
@@ -700,8 +700,8 @@ public:
     processor->setSpread(0.2);
   }
   void setEffect(float value){
-    processor->setAmount(value*0.6);
-    processor->setSpread(0.4*value);
+    processor->setAmount(value*0.6f);
+    processor->setSpread(0.4f*value);
     // processor->setDelay(value*0.8);
   }
   void setModulation(float value){
@@ -713,7 +713,7 @@ public:
     output.getSamples(RIGHT_CHANNEL).softclip();
   }
   static WitchChorus* create(float samplerate, size_t blocksize){
-    return new WitchChorus(samplerate, StereoChorusProcessor::create(samplerate, blocksize, 0.20*samplerate));
+    return new WitchChorus(samplerate, StereoChorusProcessor::create(samplerate, blocksize, 0.20f*samplerate));
   }
   static void destroy(WitchChorus* obj){
     StereoChorusProcessor::destroy(obj->processor);

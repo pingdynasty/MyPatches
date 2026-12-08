@@ -95,10 +95,10 @@ public:
     return incr*sr/SIZE;
   }
   void setPhase(float ph){
-    phase = ph*SIZE/(2*M_PI);
+    phase = ph*SIZE/(2*float(M_PI));
   }
   float getPhase(){
-    return phase*2*M_PI/SIZE;
+    return phase*2*float(M_PI)/SIZE;
   }
   void reset(){
     phase = 0;

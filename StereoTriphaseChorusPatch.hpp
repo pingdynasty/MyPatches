@@ -88,7 +88,7 @@ public:
       ringbuffer[i]->delay(inbuf, outbuf, inbuf.getSize(), dt);
       output.add(outbuf);
     }
-    output.multiply(amount/(TAPS*0.707));
+    output.multiply(amount/(TAPS*0.707f));
     outbuf.copyFrom(input);
     outbuf.multiply(1-amount);
     output.add(outbuf);
@@ -166,7 +166,7 @@ public:
     registerParameter(PARAMETER_C, "Feedback");
     registerParameter(PARAMETER_D, "Mix");
     registerParameter(PARAMETER_E, "Speedup");
-    processor = StereoChorusMixProcessor::create(getSampleRate(), getBlockSize(), 0.200*getSampleRate());
+    processor = StereoChorusMixProcessor::create(getSampleRate(), getBlockSize(), 0.200f*getSampleRate());
     lfo = TapTempoOscillator<SineOscillator>::create(getSampleRate(), getSampleRate()/LFO_MAX_HZ, getSampleRate()/LFO_MIN_HZ, getBlockRate());
     lfo->setBeatsPerMinute(LFO_DEFAULT_PBM);
     outputbuffer = AudioBuffer::create(2, getBlockSize());
@@ -188,9 +188,9 @@ public:
     float speed = getParameterValue(PARAMETER_A) * (1 - getParameterValue(PARAMETER_E));
     lfo->clock(getBlockSize());
     lfo->adjustSpeed(speed);
-    float modulation = lfo->generate()*0.5+0.5;
+    float modulation = lfo->generate()*0.5f+0.5f;
     float depth = getParameterValue(PARAMETER_B);
-    float feedback = getParameterValue(PARAMETER_C)*0.6;
+    float feedback = getParameterValue(PARAMETER_C)*0.6f;
     depth = clamp(depth + feedback*0.1f, 0.0f, 1.0f); // compensate for zero depth/high feedback
     setButton(PUSHBUTTON, modulation*4096);
     setParameterValue(PARAMETER_F, modulation);

@@ -37,10 +37,10 @@ public:
     return env;
   }
   void setModulation(float modulation) override {
-    xmod = modulation*0.5;
+    xmod = modulation*0.5f;
   }
   void setPressure(float pressure) override {
-    ymod = pressure*0.5;
+    ymod = pressure*0.5f;
   }
   virtual void setParameter(uint8_t parameter_id, float value){
     switch(parameter_id){

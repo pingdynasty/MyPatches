@@ -95,12 +95,12 @@ OWL PATCH:
 #define MIN_REVERB_TIME			441
 #define MAX_ROOM_SIZE			7552
 #define MIN_ROOM_SIZE			(4*CHUNK_SIZE)
-#define MAX_CUTOFF				0.4975
-#define MIN_CUTOFF				0.1134
+#define MAX_CUTOFF				0.4975f
+#define MIN_CUTOFF				0.1134f
 
-#define SQRT8					2.82842712474619	// sqrtf(8)
-#define ONE_OVER_SQRT8			0.353553390593274	//  1/sqrtf(8)
-#define ALPHA					0.943722057435498	//  powf(3/2, -1/(8-1))
+#define SQRT8					2.82842712474619f	// sqrtf(8)
+#define ONE_OVER_SQRT8			0.353553390593274f	//  1/sqrtf(8)
+#define ALPHA					0.943722057435498f	//  powf(3/2, -1/(8-1))
 //       of the 8 delay lines, the longest is 3/2 times longer than the shortest.
 //       the longest delay is coupled to the room size.
 //       the delay lines then decrease exponentially in length.
@@ -332,10 +332,10 @@ void reverbInitialize(reverbBlock* this_reverb)
 
 void reverbSetParam(reverbBlock* this_reverb, float fSampleRate, float fPercentWet, float fReverbTime, float fRoomSize, float fCutOffAbsorbsion, float fPreDelay)
 {
-	float wetCoef = fPercentWet/100.0;
-	if (wetCoef > 1.0)
+	float wetCoef = fPercentWet/100.0f;
+	if (wetCoef > 1.0f)
 		wetCoef = 1.0;
-	if (wetCoef < 0.0)
+	if (wetCoef < 0.0f)
 		wetCoef = 0.0;
 	
 	float fReverbTimeSamples = fReverbTime*fSampleRate;		// fReverbTime (expressed in seconds if fSampleRate is Hz) is the RT60 for the room
@@ -359,15 +359,15 @@ void reverbSetParam(reverbBlock* this_reverb, float fSampleRate, float fPercentW
 	float fPreDelaySamples = fPreDelay*fSampleRate;			// fPreDelay is expressed in seconds if fSampleRate is Hz
 	if (fPreDelaySamples > MAX_ROOM_SIZE)
 		fPreDelaySamples = MAX_ROOM_SIZE;
-	if (fPreDelaySamples < 0.0)
+	if (fPreDelaySamples < 0.0f)
 		fPreDelaySamples = 0.0;
 	
 	
-	float	fCutoffCoef		= expf(-6.28318530717959*fCutOff);
+	float	fCutoffCoef		= expf(-6.28318530717959f*fCutOff);
 	
-	this_reverb->dry_coef	= 1.0 - wetCoef;
+	this_reverb->dry_coef	= 1.0f - wetCoef;
 	
-	wetCoef	*= SQRT8 * (1.0 - expf(-13.8155105579643*fRoomSizeSamples/fReverbTimeSamples));			// additional attenuation for small room and long reverb time  <--  expf(-13.8155105579643) = 10^(-60dB/10dB)
+	wetCoef	*= SQRT8 * (1.0f - expf(-13.8155105579643f*fRoomSizeSamples/fReverbTimeSamples));			// additional attenuation for small room and long reverb time  <--  expf(-13.8155105579643) = 10^(-60dB/10dB)
     //  toss in whatever fudge factor you need here to make the reverb louder
 	this_reverb->wet_coef0	= wetCoef;
 	this_reverb->wet_coef1	= -fCutoffCoef*wetCoef;
@@ -375,7 +375,7 @@ void reverbSetParam(reverbBlock* this_reverb, float fSampleRate, float fPercentW
 	fCutoffCoef /=  (float)FindNearestPrime(this_reverb->primeNumberTable, (int)fRoomSizeSamples);
 	
 	float	fDelaySamples	= fRoomSizeSamples;
-	float	beta			= -6.90775527898214/fReverbTimeSamples;			// 6.90775527898214 = logf(10^(60dB/20dB))  <-- fReverbTime is RT60
+	float	beta			= -6.90775527898214f/fReverbTimeSamples;			// 6.90775527898214 = logf(10^(60dB/20dB))  <-- fReverbTime is RT60
 	float	f_prime_value;
 	int		prime_value;
 	
@@ -386,56 +386,56 @@ void reverbSetParam(reverbBlock* this_reverb, float fSampleRate, float fPercentW
 	// we subtract 1 CHUNK of delay, because this signal feeds back, causing an extra CHUNK delay
 	this_reverb->delay0.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF0.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF0.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF0.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF0.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay1.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF1.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF1.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF1.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF1.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay2.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF2.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF2.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF2.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF2.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay3.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF3.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF3.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF3.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF3.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay4.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF4.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF4.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF4.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF4.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay5.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF5.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF5.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF5.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF5.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay6.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF6.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF6.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF6.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF6.a1);
 	fDelaySamples *= ALPHA;
 	
 	prime_value				= FindNearestPrime(this_reverb->primeNumberTable, (int)fDelaySamples);
 	this_reverb->delay7.delay_samples	= prime_value - CHUNK_SIZE;
 	f_prime_value			= (float)prime_value;
-	this_reverb->LPF7.a1	= f_prime_value*fCutoffCoef - 1.0;
+	this_reverb->LPF7.a1	= f_prime_value*fCutoffCoef - 1.0f;
 	this_reverb->LPF7.b0	= ONE_OVER_SQRT8*expf(beta*f_prime_value)*(this_reverb->LPF7.a1);
 }
 
@@ -705,8 +705,8 @@ public:
 	  for (int k=0;k<CHUNK_SIZE;k++){
 	    // bufL[i+k] = theReverbBlock.left_output[k];
 	    // bufR[i+k] = theReverbBlock.right_output[k];
-	    bufL[i+k] = theReverbBlock.left_output[k]*dryWet + bufL[i+k]*(1.0-dryWet);
-	    bufR[i+k] = theReverbBlock.right_output[k]*dryWet + bufR[i+k]*(1.0-dryWet);
+	    bufL[i+k] = theReverbBlock.left_output[k]*dryWet + bufL[i+k]*(1.0f-dryWet);
+	    bufR[i+k] = theReverbBlock.right_output[k]*dryWet + bufR[i+k]*(1.0f-dryWet);
 	  }
 	  i += CHUNK_SIZE;
 	}

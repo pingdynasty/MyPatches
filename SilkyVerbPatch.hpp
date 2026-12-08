@@ -65,9 +65,9 @@ UPDATES:
 #define MAX_PREDELAY_SIZE 32768
 #define MIN_PREDELAY_SIZE 0
 
-#define SQRT8             2.82842712474619  // sqrtf(8)
-#define ONE_OVER_SQRT8    0.353553390593274 //  1/sqrtf(8)
-#define ALPHA             0.943722057435498 //  powf(3/2, -1/(8-1))
+#define SQRT8             2.82842712474619f  // sqrtf(8)
+#define ONE_OVER_SQRT8    0.353553390593274f //  1/sqrtf(8)
+#define ALPHA             0.943722057435498f //  powf(3/2, -1/(8-1))
 //       of the 8 delay lines, the longest is 3/2 times longer than the shortest.
 //       the longest delay is coupled to the room size.
 //       the delay lines then decrease exponentially in length.
@@ -115,7 +115,7 @@ public:
   void fade(int newReadIndex, float* destination, size_t len){
     for(size_t i=0; i<len; i++){
       float x1 = i/(float)len;
-      float x0 = 1.0-x1;
+      float x0 = 1.0f-x1;
       *destination++ = read(readIndex+len-i)*x0 + read(newReadIndex+len-i)*x1;
     }
     readIndex = newReadIndex;
@@ -267,13 +267,13 @@ public:
     tempo.setSpeed(getParameterValue(PARAMETER_E)*4096);
     dc.process(buffer); // remove DC offset
 
-    float fCutoffCoef  = expf(-6.28318530717959*cutoff);
+    float fCutoffCoef  = expf(-6.28318530717959f*cutoff);
     float fRoomSizeSamples = size;
     float fReverbTimeSamples = time*getSampleRate();
     
-    dry_coef = 1.0 - wet;
+    dry_coef = 1.0f - wet;
     if(wet > 0){
-      float dryWet = wet * SQRT8 * (1.0 - expf(-10*fRoomSizeSamples/(fReverbTimeSamples*0.125)));
+      float dryWet = wet * SQRT8 * (1.0f - expf(-10*fRoomSizeSamples/(fReverbTimeSamples*0.125f)));
       // additional attenuation for small room and long reverb time  <--  expf(-13.8155105579643) = 10^(-60dB/10dB)
       // gain compensation: toss in whatever fudge factor you need here to make the reverb louder
       wet_coef0 = dryWet;
@@ -288,7 +288,7 @@ public:
     float fDelaySamples = fRoomSizeSamples;
 
     // 6.90775527898214 = logf(10^(60dB/20dB))  <-- fReverbTime is RT60
-    float beta = -6.90775527898214/fReverbTimeSamples;
+    float beta = -6.90775527898214f/fReverbTimeSamples;
   
     node0.set(beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;

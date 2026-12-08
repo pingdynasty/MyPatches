@@ -27,7 +27,7 @@ public:
 
   /* set how hard the string is plucked and how fast it decays, t from 0.0 to 1.0 */
   void setDecay(float t){
-    decay = t*(0.51-0.45)+0.45;
+    decay = t*(0.51f-0.45f)+0.45f;
   }
 
   void trigger(){

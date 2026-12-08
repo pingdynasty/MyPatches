@@ -24,8 +24,8 @@ public:
     ys = newY;
   }
   void setPolarPosition(float angle, float r){
-    xs = r * cosf(angle / 360 * 2*M_PI);
-    ys = r * sinf(angle / 360 * 2*M_PI);
+    xs = r * cosf(angle / 360 * 2*float(M_PI));
+    ys = r * sinf(angle / 360 * 2*float(M_PI));
   }
   float getX(){
     return xs;
@@ -37,7 +37,7 @@ public:
     return spread;
   }
   float getAngle(){
-    return ys == 0 ? 0 : atanf(xs/ys)*360/(2*M_PI);
+    return ys == 0 ? 0 : atanf(xs/ys)*360/(2*float(M_PI));
   }
   float getDistance(){
     return sqrtf(xs*xs+ys*ys);

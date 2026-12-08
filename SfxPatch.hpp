@@ -143,17 +143,17 @@ private:
   {
     if(!restart)
       phase=0;
-    fperiod=100.0/(p_base_freq*p_base_freq+0.001);
+    fperiod=100.0f/(p_base_freq*p_base_freq+0.001f);
     period=(int)fperiod;
-    fmaxperiod=100.0/(p_freq_limit*p_freq_limit+0.001);
-    fslide=1.0-pow((double)p_freq_ramp, 3.0)*0.01;
-    fdslide=-pow((double)p_freq_dramp, 3.0)*0.000001;
+    fmaxperiod=100.0f/(p_freq_limit*p_freq_limit+0.001f);
+    fslide=1.0f-pow((double)p_freq_ramp, 3.0f)*0.01f;
+    fdslide=-pow((double)p_freq_dramp, 3.0f)*0.000001f;
     square_duty=0.5f-p_duty*0.5f;
     square_slide=-p_duty_ramp*0.00005f;
     if(p_arp_mod>=0.0f)
-      arp_mod=1.0-pow((double)p_arp_mod, 2.0)*0.9;
+      arp_mod=1.0f-pow((double)p_arp_mod, 2.0f)*0.9f;
     else
-      arp_mod=1.0+pow((double)p_arp_mod, 2.0)*10.0;
+      arp_mod=1.0f+pow((double)p_arp_mod, 2.0f)*10.0f;
     arp_time=0;
     arp_limit=(int)(pow(1.0f-p_arp_speed, 2.0f)*20000+32);
     if(p_arp_speed==1.0f)
@@ -169,7 +169,7 @@ private:
 	if(fltdmp>0.8f) fltdmp=0.8f;
 	fltphp=0.0f;
 	flthp=pow(p_hpf_freq, 2.0f)*0.1f;
-	flthp_d=1.0+p_hpf_ramp*0.0003f;
+	flthp_d=1.0f+p_hpf_ramp*0.0003f;
 	// reset vibrato
 	vib_phase=0.0f;
 	vib_speed=pow(p_vib_speed, 2.0f)*0.01f;
@@ -240,7 +240,7 @@ private:
 	if(vib_amp>0.0f)
 	  {
 	    vib_phase+=vib_speed;
-	    rfperiod=fperiod*(1.0+sin(vib_phase)*vib_amp);
+	    rfperiod=fperiod*(1.0f+sinf(vib_phase)*vib_amp);
 	  }
 	period=(int)rfperiod;
 	if(period<8) period=8;
@@ -598,7 +598,7 @@ public:
   }
   void processAudio(AudioBuffer &buffer) {
     int category = getParameterValue(PARAMETER_A)*10;
-    sound_vol = getParameterValue(PARAMETER_B)*0.05;
+    sound_vol = getParameterValue(PARAMETER_B)*0.05f;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     int size = buffer.getSize();
@@ -611,9 +611,9 @@ public:
     steps = getParameterValue(PARAMETER_E)*16;
     fills = getParameterValue(PARAMETER_F)*steps;
     seq[1].calculate(steps, fills);
-    float tempo = getParameterValue(PARAMETER_AB)*16 + 0.5;
+    float tempo = getParameterValue(PARAMETER_AB)*16 + 0.5f;
     static float lfo0 = 0;
-    if(lfo0 > 1.0){
+    if(lfo0 > 1.0f){
       lfo0 = 0;
       if(seq[0].next())
 	setParameterValue(PARAMETER_AD, 0.5);
@@ -626,25 +626,25 @@ public:
     }
     lfo0 += tempo * getBlockSize() / getSampleRate();
     static float lfo1 = 0;
-    if(lfo1 > 1.0){
+    if(lfo1 > 1.0f){
       lfo1 = 0;
     }else{
     }
     // lfo1 += 2 * getBlockSize() / getSampleRate();
-    tempo = getParameterValue(PARAMETER_G)*4+0.01;
+    tempo = getParameterValue(PARAMETER_G)*4+0.01f;
     lfo1 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AG, lfo1*0.4);
+    setParameterValue(PARAMETER_AG, lfo1*0.4f);
     static float lfo2 = 0;
-    if(lfo2 > 1.0){
+    if(lfo2 > 1.0f){
       lfo2 = 0;
     }else{
     }
-    tempo = getParameterValue(PARAMETER_H)*4+0.01;
+    tempo = getParameterValue(PARAMETER_H)*4+0.01f;
     lfo2 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AH, lfo2*0.4);
+    setParameterValue(PARAMETER_AH, lfo2*0.4f);
 
     // if(isButtonPressed(PUSHBUTTON) && !playing_sample){
-    if(getParameterValue(PARAMETER_AA) > 0.1 && !playing_sample){
+    if(getParameterValue(PARAMETER_AA) > 0.1f && !playing_sample){
       switch(category){
       case 7:
 	randomize();

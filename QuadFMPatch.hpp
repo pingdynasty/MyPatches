@@ -74,7 +74,7 @@ public:
     ba = RATIO_DEFAULT*2;
     bb = OFFSET_DEFAULT;
     bc = INDEX_DEFAULT;
-    ca = RATIO_DEFAULT*0.5;
+    ca = RATIO_DEFAULT*0.5f;
     cb = OFFSET_DEFAULT;
     cc = INDEX_DEFAULT;
     da = 1;
@@ -307,7 +307,7 @@ public:
     registerParameter(PARAMETER_C, "Operator 3");
     registerParameter(PARAMETER_D, "Operator 4");
     lp = StereoBiquadFilter::create(getSampleRate(), 2);
-    lp->setLowPass(0.8*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
+    lp->setLowPass(0.8f*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
     hz.offset = -0.0589f;
     hz.multiplier = -4.399f;
   }

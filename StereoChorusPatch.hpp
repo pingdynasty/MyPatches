@@ -124,7 +124,7 @@ public:
       ringbuffer[i]->delay(inbuf, outbuf, inbuf.getSize(), dt);
       output.add(outbuf);
     }
-    output.multiply(amount/(TAPS*0.707));
+    output.multiply(amount/(TAPS*0.707f));
     outbuf.copyFrom(input);
     outbuf.multiply(1-amount);
     output.add(outbuf);
@@ -382,7 +382,7 @@ public:
     registerParameter(PARAMETER_D, "Mix");
     registerParameter(PARAMETER_E, "Delay");
     registerParameter(PARAMETER_AA, "LFO Shape");
-    processor = StereoChorusMixProcessor::create(getSampleRate(), getBlockSize(), 0.200*getSampleRate());
+    processor = StereoChorusMixProcessor::create(getSampleRate(), getBlockSize(), 0.200f*getSampleRate());
     lfo = MorphingLFO::create(getSampleRate(), LFO_MIN_HZ, LFO_MAX_HZ, getBlockRate(), getBlockSize());
     lfo->setBeatsPerMinute(8);
     setParameterValue(PARAMETER_AA, (float)MorphingLFO::SINE/(MorphingLFO::NOF_SHAPES - 1));
@@ -405,8 +405,8 @@ public:
     lfo->morph(getParameterValue(PARAMETER_AA));
     lfo->clock(getBlockSize());
     lfo->adjustSpeed(speed);
-    setButton(PUSHBUTTON, lfo->getPhase() < M_PI);
-    processor->setDelay(0.5 - getParameterValue(PARAMETER_E)*0.5);
+    setButton(PUSHBUTTON, lfo->getPhase() < float(M_PI));
+    processor->setDelay(0.5f - getParameterValue(PARAMETER_E)*0.5f);
     processor->setDepth(getParameterValue(PARAMETER_B));
     processor->setFeedback(getParameterValue(PARAMETER_C));
     processor->setAmount(getParameterValue(PARAMETER_D));

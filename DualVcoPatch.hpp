@@ -37,14 +37,14 @@ public:
     FloatArray::destroy(temp);
   }
   void processAudio(AudioBuffer &buffer) {
-    float tune1 = getParameterValue(PARAMETER_A)*10.0 - 6.0;
+    float tune1 = getParameterValue(PARAMETER_A)*10.0f - 6.0f;
     float tune2 = tune1 * getParameterValue(PARAMETER_B)*2.0f;
     float modulationIndex = (getParameterValue(PARAMETER_C));
-    modulationIndex = modulationIndex < 0.1 ? 0 : (modulationIndex - 0.1) / 0.9;
-    float shape = getParameterValue(PARAMETER_D) * 2.0;
+    modulationIndex = modulationIndex < 0.1f ? 0 : (modulationIndex - 0.1f) / 0.9f;
+    float shape = getParameterValue(PARAMETER_D) * 2.0f;
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
@@ -63,7 +63,7 @@ public:
     
     // osc1's frequency is modulated by the left input
     // and by osc2's output
-    right.multiply(2.5 * modulationIndex, temp); 
+    right.multiply(2.5f * modulationIndex, temp); 
     temp.add(left);
     hz1.getFrequency(temp);
     osc1.getSamples(left, temp);

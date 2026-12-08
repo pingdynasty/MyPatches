@@ -65,7 +65,7 @@ public:
     void set_time(float time) {
         this->time = time;
         // fb = pow(1.0f/4096.0f, (float)(1700/(time*sr)));
-        fb = 1.0 - 0.3 / (time * sr / 48000.0);
+        fb = 1.0f - 0.3f / (time * sr / 48000.0f);
     }
     int get_type() const {
         return type;
@@ -245,7 +245,7 @@ public:
 
   void processAudio(AudioBuffer &buffer){
     // float time = getParameterValue(PARAMETER_A)*5;
-    float decay = getParameterValue(PARAMETER_A)*14.6 + 0.4;
+    float decay = getParameterValue(PARAMETER_A)*14.6f + 0.4f;
     float cutoff = getParameterValue(PARAMETER_B)*19000+1000;
     float diffusion = getParameterValue(PARAMETER_C);
     float wet = getParameterValue(PARAMETER_D);

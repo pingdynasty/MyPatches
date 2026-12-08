@@ -34,9 +34,9 @@ public:
     freq.lambda = SmoothFloat::normal(portamento, output.getSize());
   }
   void setShape(float shape){
-    if(shape > 1.0){
+    if(shape > 1.0f){
       osc.setShape(1.0);
-      osc.setPulseWidth(0.48*shape);
+      osc.setPulseWidth(0.48f*shape);
     }else{
       osc.setShape(shape);
       osc.setPulseWidth(0.48);
@@ -44,17 +44,17 @@ public:
   }
   void process(float tune, float mix, FloatArray samples) {
     float rms = samples.getRms();
-    if(rms > 0.1){
-      gain = rms*1.66;
+    if(rms > 0.1f){
+      gain = rms*1.66f;
       zcc.process(samples);
       freq = zcc.getFrequency()*tune;
-      samples.multiply(1.0-mix);
+      samples.multiply(1.0f-mix);
       osc.setFrequency(freq);
       osc.generate(output);
       output.multiply(mix*gain);
       samples.add(output);
     }else{
-      samples.multiply(1.0-mix);
+      samples.multiply(1.0f-mix);
     }
   }
 };

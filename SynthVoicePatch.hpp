@@ -74,13 +74,13 @@ public:
   void processAudio(AudioBuffer &buffer) {
     tune = getParameterValue(PARAMETER_A)*2-1;
     // tune = getParameterValue(PARAMETER_A)*10.0 - 6.0;
-    float cutoff = getParameterValue(PARAMETER_B)*8.0;
+    float cutoff = getParameterValue(PARAMETER_B)*8.0f;
     // float cutoff = getParameterValue(PARAMETER_B)*10.0 - 4.0;
-    q = getParameterValue(PARAMETER_C)*2.4+0.75;
+    q = getParameterValue(PARAMETER_C)*2.4f+0.75f;
     float shape = getParameterValue(PARAMETER_E)*2;
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     float df = getParameterValue(PARAMETER_D)*4;
@@ -89,7 +89,7 @@ public:
     switch(di){
       // a/d
     case 0: // l/s
-      env.setAttack(1.0-df);
+      env.setAttack(1.0f-df);
       env.setRelease(0.0);
       break;
     case 1: // s/s
@@ -126,7 +126,7 @@ public:
     filter->setLowPass(min(fc*getSampleRate(), 0.49f*getSampleRate()), q);
     right.copyFrom(left);
     filter->process(right);
-    right.multiply(0.8-q*0.2); // gain compensation for high q
+    right.multiply(0.8f-q*0.2f); // gain compensation for high q
     // vca
     env.generate(envelope);
     envelope.add(gain);

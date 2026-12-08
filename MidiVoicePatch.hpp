@@ -51,8 +51,8 @@ public:
   }
   void setWaveshape(float shape){
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     osc.setShape(shape);
@@ -72,8 +72,8 @@ public:
     filter->setLowPass(fc*sr, q); // fc is a fraction of the sample rate; filter wants Hz
     osc.generate(samples);
     filter->process(samples);
-    samples.multiply(gain*(0.8-q*0.2)); // gain compensation for high q
-    samples.multiply(0.8-q*0.2); // gain compensation for high q
+    samples.multiply(gain*(0.8f-q*0.2f)); // gain compensation for high q
+    samples.multiply(0.8f-q*0.2f); // gain compensation for high q
     env.process(samples, samples);
   }
 };
@@ -148,15 +148,15 @@ public:
   }
   void processAudio(AudioBuffer &buffer) {
     float shape = getParameterValue(PARAMETER_A)*2;
-    float cutoff = getParameterValue(PARAMETER_B)*0.5;
-    float q = getParameterValue(PARAMETER_C)*3+0.75;
+    float cutoff = getParameterValue(PARAMETER_B)*0.5f;
+    float q = getParameterValue(PARAMETER_C)*3+0.75f;
     float df = getParameterValue(PARAMETER_D)*4;
     int di = (int)df;
     float gain = 0.0f;
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s

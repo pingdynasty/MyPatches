@@ -35,7 +35,7 @@ public:
     delete osc;
   }
   void processAudio(AudioBuffer &buffer) {
-    float tune = getParameterValue(PARAMETER_A)*6.0 - 4.0;
+    float tune = getParameterValue(PARAMETER_A)*6.0f - 4.0f;
     float b = getParameterValue(PARAMETER_B);
     float c = getParameterValue(PARAMETER_C);
     float d = getParameterValue(PARAMETER_D);

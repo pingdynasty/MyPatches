@@ -15,12 +15,12 @@ public:
     registerParameter(PARAMETER_D, "Gain R");
     for(int i=0; i<WAVEMULTIPLIER_WAVETABLE_SIZE; ++i)
       // wave[i] = 2.0f*i/WAVEMULTIPLIER_WAVETABLE_SIZE - 1.0f; // tri
-      wave[i] = sinf(2.0f*M_PI*i/WAVEMULTIPLIER_WAVETABLE_SIZE); // sine
+      wave[i] = sinf(2.0f*float(M_PI)*i/WAVEMULTIPLIER_WAVETABLE_SIZE); // sine
   }
 
   void processAudio(AudioBuffer& buffer){
-    float mull = getParameterValue(PARAMETER_A)*WAVEMULTIPLIER_MAX_MULT+0.5;
-    float mulr = getParameterValue(PARAMETER_B)*WAVEMULTIPLIER_MAX_MULT+0.5;
+    float mull = getParameterValue(PARAMETER_A)*WAVEMULTIPLIER_MAX_MULT+0.5f;
+    float mulr = getParameterValue(PARAMETER_B)*WAVEMULTIPLIER_MAX_MULT+0.5f;
     float gainl = getParameterValue(PARAMETER_C);
     float gainr = getParameterValue(PARAMETER_D);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);

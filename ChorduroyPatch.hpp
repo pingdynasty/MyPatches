@@ -72,10 +72,10 @@ public:
   }
   void setFrequency(float freq){
     for(int i=0; i<3; ++i){
-      float frequency = freq * (1.0+TRIAD_SEMITONES[triad][i+inversion]*1/12.0);
+      float frequency = freq * (1.0f+TRIAD_SEMITONES[triad][i+inversion]*1/12.0f);
       osc[i]->setFrequency(frequency);
     }
-    sine->setFrequency(freq*0.5);
+    sine->setFrequency(freq*0.5f);
   }
   void setChord(int triad, int inversion=0){
     this->triad = triad;
@@ -93,8 +93,8 @@ public:
   }
 
   void setShape(float shape){
-    float pwm = shape > 1.0 ? 0.48*shape : 0.48;
-    shape = shape > 1.0 ? 1.0 : shape;
+    float pwm = shape > 1.0f ? 0.48f*shape : 0.48f;
+    shape = shape > 1.0f ? 1.0f : shape;
     for(int i=0; i<3; ++i){
       osc[i]->setShape(shape);
       osc[i]->setPulseWidth(pwm);      
@@ -176,7 +176,7 @@ public:
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
 
     float shape = getParameterValue(PARAMETER_E)*2;
-    float tune = getParameterValue(PARAMETER_A)*6.0 - 4.0;
+    float tune = getParameterValue(PARAMETER_A)*6.0f - 4.0f;
     hz.setTune(tune);
     freq = hz.getFrequency(left[0]);
     float decay = getParameterValue(PARAMETER_D)*10;
@@ -186,7 +186,7 @@ public:
     voice.setShape(shape);
 
     float fc = getParameterValue(PARAMETER_B)*8000+10;
-    float q = getParameterValue(PARAMETER_C)*5+0.1;
+    float q = getParameterValue(PARAMETER_C)*5+0.1f;
     voice.setFilter(fc, q);
 
     voice.generate(left);

@@ -122,12 +122,12 @@ public:
   }
 
   void processAttractor(FloatArray xbuffer, FloatArray ybuffer){
-    dt = getParameterValue(PARAMETER_A)*getParameterValue(PARAMETER_A)*0.00250;
-    float rotateX = getParameterValue(PARAMETER_C)*M_PI;
-    float rotateY = getParameterValue(PARAMETER_D)*M_PI;
-    float rotateZ = getParameterValue(PARAMETER_AC)*M_PI;
+    dt = getParameterValue(PARAMETER_A)*getParameterValue(PARAMETER_A)*0.00250f;
+    float rotateX = getParameterValue(PARAMETER_C)*float(M_PI);
+    float rotateY = getParameterValue(PARAMETER_D)*float(M_PI);
+    float rotateZ = getParameterValue(PARAMETER_AC)*float(M_PI);
     float gainL, gainR;
-    gainL = gainR = getParameterValue(PARAMETER_AD)*2/25.0;
+    gainL = gainR = getParameterValue(PARAMETER_AD)*2/25.0f;
     float dx, dy, dz;
     updateMatrix(rotateX, rotateY, rotateZ);
     int size = getBlockSize();
@@ -162,8 +162,8 @@ public:
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
 
-    setParameterValue(PARAMETER_AG, xbuf[0]*12.5 + .5);
-    setParameterValue(PARAMETER_AH, ybuf[0]*12.5 + .5);
+    setParameterValue(PARAMETER_AG, xbuf[0]*12.5f + .5f);
+    setParameterValue(PARAMETER_AH, ybuf[0]*12.5f + .5f);
 
     index = getParameterValue(PARAMETER_H)*2;
     xbuf.multiply(index);
@@ -183,7 +183,7 @@ public:
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s
@@ -202,7 +202,7 @@ public:
     env.setAttack(attack);
     env.setRelease(release);    
     static float lfo1 = 0;
-    if(lfo1 > 1.0){
+    if(lfo1 > 1.0f){
       lfo1 = 0;
       bool on = seq.next();
       int pos = seq.getPosition()+1;
@@ -227,7 +227,7 @@ public:
     setParameterValue(PARAMETER_AE, lfo1);
     tempo = getParameterValue(PARAMETER_F)*2;
     lfo2->setFrequency(tempo);
-    setParameterValue(PARAMETER_AF, lfo2->generate()*0.5+0.5);
+    setParameterValue(PARAMETER_AF, lfo2->generate()*0.5f+0.5f);
 
     lowpass->process(buffer, buffer);
 }

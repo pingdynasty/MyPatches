@@ -37,7 +37,7 @@ public:
   void processAudio(AudioBuffer &buffer){
     int mode = getParameterValue(PARAMETER_D)*ZOELZER_MODES;
     float fc = getParameterValue(PARAMETER_A)*12000+400; // exp control?
-    float q = getParameterValue(PARAMETER_B)*4+0.1;
+    float q = getParameterValue(PARAMETER_B)*4+0.1f;
     float gain = getParameterValue(PARAMETER_C)*36-18;
     switch(mode){
     case ZOELZER_LOWPASS_FILTER_MODE:

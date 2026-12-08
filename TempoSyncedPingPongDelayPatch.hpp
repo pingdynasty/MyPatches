@@ -137,13 +137,13 @@ public:
     int newDelayL = time*(delayBufferL->getSize()-1);
     int newDelayR = time*(delayBufferR->getSize()-1);
     float wet = getParameterValue(PARAMETER_D);
-    float dry = 1.0-wet;
+    float dry = 1.0f-wet;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     dc.process(buffer, buffer); // remove DC offset
     for(int n=0; n<size; n++){
       float x1 = n/(float)size;
-      float x0 = 1.0-x1;
+      float x0 = 1.0f-x1;
       float ldly = delayBufferL->readAt(delayL)*x0 + delayBufferL->readAt(newDelayL)*x1;
       float rdly = delayBufferR->readAt(delayR)*x0 + delayBufferR->readAt(newDelayR)*x1;
       // ping pong
@@ -161,9 +161,9 @@ public:
     float lfoFreq = getSampleRate()/(time*TRIGGER_LIMIT);
     lfo1->setFrequency(lfoFreq);
     lfo2->setFrequency(lfoFreq);
-    setParameterValue(PARAMETER_F, lfo1->generate()*0.5+0.5);
-    setParameterValue(PARAMETER_G, lfo2->generate()*0.5+0.5);
-    setButton(PUSHBUTTON, lfo1->getPhase() < 0.5);
+    setParameterValue(PARAMETER_F, lfo1->generate()*0.5f+0.5f);
+    setParameterValue(PARAMETER_G, lfo2->generate()*0.5f+0.5f);
+    setButton(PUSHBUTTON, lfo1->getPhase() < 0.5f);
   }
 };
 

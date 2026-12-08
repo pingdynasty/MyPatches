@@ -22,7 +22,7 @@ public:
   void processAudio(AudioBuffer& buffer){
     float tone = 60*powf(2, getParameterValue(PARAMETER_A)*6);
     float decay = getParameterValue(PARAMETER_B);
-    float fc = getParameterValue(PARAMETER_C)*0.498+0.01;
+    float fc = getParameterValue(PARAMETER_C)*0.498f+0.01f;
     float fm = getParameterValue(PARAMETER_D);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);

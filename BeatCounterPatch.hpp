@@ -115,7 +115,7 @@ public:
   }
 
   float calculateFilterConstant(float sampleRate, float frequency) const {
-    return sampleRate / (2.0f * M_PI * frequency);
+    return sampleRate / (2.0f * float(M_PI) * frequency);
   }
 
   void processAudio(AudioBuffer &buffer) {
@@ -131,7 +131,7 @@ public:
 
       if(filterEnabled) {
 	// This relies on the sample rate which may not be available during initialization
-	if(filterConstant == 0.0) {
+	if(filterConstant == 0.0f) {
 	  filterConstant = calculateFilterConstant(getSampleRate(), filterFrequency);
 	}
 	// Basic lowpass filter (feedback)
@@ -156,7 +156,7 @@ public:
       if(--samplesToSkip <= 0) {
 
 	// Beat amplitude trigger has been detected
-	if(highestAmplitudeInPeriod >= (highestAmplitude * tolerance / 100.0) &&
+	if(highestAmplitudeInPeriod >= (highestAmplitude * tolerance / 100.0f) &&
 	   highestAmplitudeInPeriod > kSilenceThreshold) {
 
 	  // First sample inside of a beat?
@@ -166,7 +166,7 @@ public:
 
 	    // Check for half-beat patterns. For instance, a song which has a kick drum
 	    // at around 70 BPM but an actual tempo of 140 BPM (hello, dubstep!).
-	    float floatdBpm = bpm * 2.0;
+	    float floatdBpm = bpm * 2.0f;
 	    if(floatdBpm > minimumAllowedBpm && floatdBpm < maximumAllowedBpm) {
 	      bpm = floatdBpm;
 	    }

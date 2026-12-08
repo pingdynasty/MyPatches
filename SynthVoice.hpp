@@ -61,7 +61,7 @@ public:
     filter->setLowPass(fc*sr, q); // fc is a fraction of the sample rate; filter wants Hz
     osc.generate(samples);
     filter->process(samples);
-    samples.multiply(gain*(0.8-q*0.2)); // gain compensation for high q
+    samples.multiply(gain*(0.8f-q*0.2f)); // gain compensation for high q
     env.process(samples, samples);
   }
   float getEnvelopeLevel(){

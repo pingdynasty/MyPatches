@@ -269,14 +269,14 @@ public:
 
     // lfo
     float freq = getParameterValue(PARAMETER_E);
-    freq = freq*freq*7.9+0.1; // 0.1 to 8 Hz
+    freq = freq*freq*7.9f+0.1f; // 0.1 to 8 Hz
     lfo1->setFrequency(freq);
-    float lfo = lfo1->generate()*0.5+0.5;
+    float lfo = lfo1->generate()*0.5f+0.5f;
     float phase = lfo1->getPhase();
     setParameterValue(PARAMETER_F, lfo);
-    setButton(BUTTON_E, phase < M_PI);
+    setButton(BUTTON_E, phase < float(M_PI));
     setParameterValue(PARAMETER_G, env->generate());
-    setButton(BUTTON_F, fmodf(phase, M_PI/2) < M_PI/4);
+    setButton(BUTTON_F, fmodf(phase, float(M_PI)/2) < float(M_PI)/4);
 
     // fx
     fx->setFrequency(freq);

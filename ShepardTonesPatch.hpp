@@ -45,13 +45,13 @@ public:
     return sine[index];
   }
   void processAudio(AudioBuffer& buf){
-    float minf = getParameterValue(PARAMETER_A)*0.1 + 0.001;
-    float maxf = min(0.4, minf + getParameterValue(PARAMETER_B)*0.2);
+    float minf = getParameterValue(PARAMETER_A)*0.1f + 0.001f;
+    float maxf = min(0.4f, minf + getParameterValue(PARAMETER_B)*0.2f);
     // range should be exponentially related to minf
     //    int tones = getParameterValue(PARAMETER_C)*(TONES-1) + 1;
     int tones = 12;
-    float spread = getParameterValue(PARAMETER_C) + 1.0;
-    float rate = 1.0 + (getParameterValue(PARAMETER_D) - 0.5)*0.00002;
+    float spread = getParameterValue(PARAMETER_C) + 1.0f;
+    float rate = 1.0f + (getParameterValue(PARAMETER_D) - 0.5f)*0.00002f;
     int size = buf.getSize();
     FloatArray out = buf.getSamples(LEFT_CHANNEL);
     float amp;
@@ -62,10 +62,10 @@ public:
 	amp = getAmplitude((inc[t]-minf)/(maxf-minf));
 	out[i] += amp * getWave(acc[t]);
         acc[t] += inc[t];
-	if(acc[t] > 1.0)
-	  acc[t] -= 1.0;
-	else if(acc[t] < 0.0)
-	  acc[t] += 1.0;
+	if(acc[t] > 1.0f)
+	  acc[t] -= 1.0f;
+	else if(acc[t] < 0.0f)
+	  acc[t] += 1.0f;
         inc[t] *= rate;
       }
     }

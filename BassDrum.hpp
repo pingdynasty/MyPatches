@@ -54,7 +54,7 @@ public:
     env2 = ExponentialDecayEnvelope::create(sr);
     noise = PinkNoiseGenerator::create();
     filter = BiquadFilter::create(sr, 1);
-    filter->setLowPass(0.6*sr/2, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist
+    filter->setLowPass(0.6f*sr/2, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist
   }  
   BassDrumVoice(float sr, float freq, float snap) : fs(sr), gain(0.0), accent(0.0) {
     sine = SineOscillator::create(sr);
@@ -64,7 +64,7 @@ public:
     env2 = ExponentialDecayEnvelope::create(sr);
     noise = PinkNoiseGenerator::create();
     filter = BiquadFilter::create(sr, 1);
-    filter->setLowPass(0.6*sr/2, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist
+    filter->setLowPass(0.6f*sr/2, FilterStage::BUTTERWORTH_Q); // 0.6 of Nyquist
     setFrequency(freq);
     setSnap(snap);
   }
@@ -99,8 +99,8 @@ public:
   }
   void setSnap(float s){
     snare = s;
-    balance = s*0.5;
-    filter->setLowPass((0.25+balance)*fs/2, FilterStage::BUTTERWORTH_Q); // fraction of Nyquist
+    balance = s*0.5f;
+    filter->setLowPass((0.25f+balance)*fs/2, FilterStage::BUTTERWORTH_Q); // fraction of Nyquist
   }
   void setAccent(float amount){
     accent = amount;
@@ -109,13 +109,13 @@ public:
     sine->setFrequency(freq);
     chirp->setFrequency(freq*2);
     env1->setDecay(decay);
-    env2->setDecay(decay*snare*0.5);
+    env2->setDecay(decay*snare*0.5f);
     chirp->setRate(-decay);
     env1->trigger();
     env2->trigger();
     chirp->trigger();
     impulse->trigger();
-    gain = accent * 0.6 + 0.7;
+    gain = accent * 0.6f + 0.7f;
   }
   using Oscillator::generate;
   float generate(float fm){
@@ -132,7 +132,7 @@ public:
     vca2 += noise->generate();
     vca2 = filter->process(vca2);
     vca2 *= env2->generate();    
-    float sample = vca1*(1.0-balance) + vca2*balance;
+    float sample = vca1*(1.0f-balance) + vca2*balance;
     return sample * gain;
   }
 };

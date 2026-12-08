@@ -68,7 +68,7 @@ public:
       break;
     case 2: // s/l
       attack = df + tmin;
-      release = 1.0 + tmin;
+      release = 1.0f + tmin;
       break;
       // l/l
     }
@@ -150,7 +150,7 @@ private:
 public:
 
   StereoSamplerPatch() :
-    tempo1(getSampleRate()*0.5), tempo2(getSampleRate()*0.25) {
+    tempo1(getSampleRate()*0.5f), tempo2(getSampleRate()*0.25f) {
     registerParameter(PARAMETER_A, "Frequency");
     setParameterValue(PARAMETER_A, 0.8);
     registerParameter(PARAMETER_AB, "Decay");
@@ -284,13 +284,13 @@ public:
     tempo2.clock(getBlockSize());
     float rate = getSampleRate()/tempo1.getSamples();
     lfo1->setFrequency(rate);
-    setParameterValue(PARAMETER_F, lfo1->generate()*0.5+0.5);
-    setButton(BUTTON_E, lfo1->getPhase() < M_PI);
+    setParameterValue(PARAMETER_F, lfo1->generate()*0.5f+0.5f);
+    setButton(BUTTON_E, lfo1->getPhase() < float(M_PI));
     rate = getSampleRate()/tempo2.getSamples();
     lfo2->setFrequency(rate);
     // setParameterValue(PARAMETER_G, lfo2->generate()*0.5+0.5);
     setParameterValue(PARAMETER_G, lfo2->generate());
-    setButton(BUTTON_F, lfo2->getPhase() < M_PI);
+    setButton(BUTTON_F, lfo2->getPhase() < float(M_PI));
 }
 };
 

@@ -79,7 +79,7 @@ public:
     if(!recording){
       for(int i=0; i<size; ++i){
 	if(!playing){
-	  if(sample2volts(left[i]) > 1.0){
+	  if(sample2volts(left[i]) > 1.0f){
 	    playing = true;
 	    readpos = 0;
 	    gm = 2;
@@ -91,7 +91,7 @@ public:
 	    left[i] = gain*samples[0][readpos++];
 	  else
 	    left[i] = 0;
-	  if(sample2volts(left[i]) < 1.0)
+	  if(sample2volts(left[i]) < 1.0f)
 	    gm = 0.8;
 	  gain *= gm;
 	  if(gain > 1){

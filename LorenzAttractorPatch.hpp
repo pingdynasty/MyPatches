@@ -90,13 +90,13 @@ public:
   }
 
   void processAttractor(FloatArray xbuffer, FloatArray ybuffer){
-    float rotateX = getParameterValue(PARAMETER_C)*M_PI;
-    float rotateY = getParameterValue(PARAMETER_D)*M_PI;
-    float rotateZ = getParameterValue(PARAMETER_E)*M_PI;
-    float zoom = getParameterValue(PARAMETER_F)*2/25.0;
+    float rotateX = getParameterValue(PARAMETER_C)*float(M_PI);
+    float rotateY = getParameterValue(PARAMETER_D)*float(M_PI);
+    float rotateZ = getParameterValue(PARAMETER_E)*float(M_PI);
+    float zoom = getParameterValue(PARAMETER_F)*2/25.0f;
     float rate = getParameterValue(PARAMETER_G);
     float dx, dy, dz;
-    dt = rate*rate*0.00125;
+    dt = rate*rate*0.00125f;
     updateMatrix(rotateX, rotateY, rotateZ);
     int size = getBlockSize();
     for(int i=0;i<size;i++){

@@ -54,8 +54,8 @@ public:
   }
   void setDelay(float value){
       // phaser.setDelay(value*0.04833+0.01833); // range: 440/(sr/2) to 1600/(sr/2)
-    phaser_left.setDelay(value*0.04+0.02);
-    phaser_right.setDelay(value*0.05+0.018);
+    phaser_left.setDelay(value*0.04f+0.02f);
+    phaser_right.setDelay(value*0.05f+0.018f);
   }
   void setDepth(float value){
     phaser_left.setDepth(value*2);
@@ -135,10 +135,10 @@ public:
     lfo->morph(shape);
     lfo->clock(getBlockSize());
     lfo->adjustSpeed(speed);
-    delay = lfo->generate()*0.5+0.5;
+    delay = lfo->generate()*0.5f+0.5f;
     processor->setDelay(delay);
     shape *= MorphingLFO::NOF_SHAPES - 1;
-    if(abs(remainderf(shape, 1)) < 0.06){
+    if(abs(remainderf(shape, 1)) < 0.06f){
       setButton(GREEN_BUTTON, 4096 * delay);
     }else{
       setButton(RED_BUTTON, 4096 * delay);
@@ -147,7 +147,7 @@ public:
     setParameterValue(PARAMETER_G, 1 - delay);
     // setButton(PUSHBUTTON, lfo->getPhase() < M_PI);
     processor->setDepth(getParameterValue(PARAMETER_C));
-    processor->setFeedback(getParameterValue(PARAMETER_C)*0.8);
+    processor->setFeedback(getParameterValue(PARAMETER_C)*0.8f);
     processor->setMix(getParameterValue(PARAMETER_D));
     processor->process(buffer, buffer);
     buffer.getSamples(LEFT_CHANNEL).softclip();

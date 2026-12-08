@@ -82,7 +82,7 @@ public:
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s
@@ -363,8 +363,8 @@ public:
   void noteOn(uint8_t n, uint8_t velocity, uint16_t samples){
     pb = 0;
     note = n;
-    gain = velocity*velocity/16129.0f + 0.2;
-    gain *= 0.75/MIDI_VOICES;
+    gain = velocity*velocity/16129.0f + 0.2f;
+    gain *= 0.75f/MIDI_VOICES;
     gate(true, samples);
     // debugMessage("note on", (float)note, (float)velocity, gain);
   }
@@ -373,7 +373,7 @@ public:
     // debugMessage("note off", (float)note, gain);
   }
   void updateFrequency(){
-    float freq = 440.0f*exp2f((note-69 + pb*2)/12.0);    
+    float freq = 440.0f*exp2f((note-69 + pb*2)/12.0f);    
     setFrequency(freq); // update frequency in case ratio or offset has changed
   }
   void pitchBend(int16_t bend, uint16_t delay){
@@ -590,7 +590,7 @@ public:
     registerParameter(PARAMETER_BD, "LFO Ramp>");
 
     lp = StereoBiquadFilter::create(getSampleRate(), 2);
-    lp->setLowPass(0.8*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
+    lp->setLowPass(0.8f*getSampleRate()*0.5f, FilterStage::BUTTERWORTH_Q); // 0.8 of Nyquist to Hz
   }
   ~PolyOpPatch(){
   }
@@ -662,8 +662,8 @@ public:
 
     // LFO
     lfo.setFrequency(getParameterValue(PARAMETER_BB)*getParameterValue(PARAMETER_BB)*500);
-    setParameterValue(PARAMETER_BC, lfo.getNextSample()*.25+0.5);
-    setParameterValue(PARAMETER_BD, lfo.getPhase()/(4*M_PI));
+    setParameterValue(PARAMETER_BC, lfo.getNextSample()*.25f+0.5f);
+    setParameterValue(PARAMETER_BD, lfo.getPhase()/(4*float(M_PI)));
   }
 };
 

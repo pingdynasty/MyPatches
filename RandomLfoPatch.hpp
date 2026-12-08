@@ -76,7 +76,7 @@ public:
     case 0:
       return volts; // no quantization
     case 1:
-      return round(volts*12)/12.0f;
+      return roundf(volts*12)/12.0f;
     default:
       int octave = (int)volts;
       int semitone = ((int)round(volts*12) % 12 + 12) % 12; // keep index in [0,11]
@@ -94,7 +94,7 @@ public:
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     for(int i = 0; i<buffer.getSize(); i++){
       float inc = getIncrement();
-      if(abs(current-target) < 0.01){
+      if(abs(current-target) < 0.01f){
 	current = target;
 	origin = target;
 	target = noise->generate()*range;

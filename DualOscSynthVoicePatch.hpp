@@ -61,8 +61,8 @@ public:
   }
   void processAudio(AudioBuffer &buffer) {
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       osc1.setShape(1.0); // square wave
       osc1.setPulseWidth(pw);
       osc2.setShape(1.0);
@@ -86,10 +86,10 @@ public:
     right.add(left);
     // vcf
     // v23.1: cutoff is in Hz now (ae2e342); old normalised fc == fc*(sr/2) Hz.
-    float fc = (cutoff*cutoff*0.9+0.01)*(getSampleRate()/2);
+    float fc = (cutoff*cutoff*0.9f+0.01f)*(getSampleRate()/2);
     filter->setLowPass(fc, q);
     filter->process(right);
-    right.multiply(.5*(1-q*0.3)); // gain compensation for high q
+    right.multiply(.5f*(1-q*0.3f)); // gain compensation for high q
     left.multiply(.5);
   }
 };

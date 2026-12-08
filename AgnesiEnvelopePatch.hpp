@@ -35,12 +35,12 @@ public:
   }
   float serpentine(float x, float a){
     // variation on serpentine curve: x / (x^2 + 1)
-    return 3.5*a*x / (x*x*x*x+1);
+    return 3.5f*a*x / (x*x*x*x+1);
   }
   void processAudio(AudioBuffer &buffer){
     float rate = getParameterValue(PARAMETER_A);
-    rate = rate*rate*0.005;
-    float a = getParameterValue(PARAMETER_B) - 0.5;
+    rate = rate*rate*0.005f;
+    float a = getParameterValue(PARAMETER_B) - 0.5f;
     if(!triggered && isButtonPressed(PUSHBUTTON)){
       x = -6+getParameterValue(PARAMETER_C)*6;
       triggered = true;

@@ -11,22 +11,22 @@
 #include "AdsrEnvelope.h"
 #include "SmoothValue.h"
 
-#define P1      1.0
+#define P1      1.0f
 #define m2      (P1+1.0/12)
-#define M2      (P1+2.0/12)
+#define M2      (P1+2.0f/12)
 #define m3      (P1+3.0/12)
-#define M3      (P1+4.0/12)
-#define P4      (P1+5.0/12)
+#define M3      (P1+4.0f/12)
+#define P4      (P1+5.0f/12)
 #define d5      (P1+6.0/12)
-#define A4      (P1+6.0/12)
-#define P5      (P1+7.0/12)
+#define A4      (P1+6.0f/12)
+#define P5      (P1+7.0f/12)
 #define m6      (P1+8.0/12)
-#define M6      (P1+9.0/12)
+#define M6      (P1+9.0f/12)
 #define m7      (P1+10.0/12)
-#define M7      (P1+11.0/12)
-#define P8      (P1+12.0/12)
-#define SEMI    (1.0/12)
-#define WHOLE   (2.0/12)
+#define M7      (P1+11.0f/12)
+#define P8      (P1+12.0f/12)
+#define SEMI    (1.0f/12)
+#define WHOLE   (2.0f/12)
 
 class Voice : public Oscillator, public Envelope {
 };
@@ -66,17 +66,17 @@ public:
     lfo->setFrequency(rate);
   }
   void setModulationAmount(float amount){
-    lfoamt = amount*.1;
+    lfoamt = amount*.1f;
   }
   void setTime(float time){
-    time += 0.1;
+    time += 0.1f;
     time *= 4;
-    eg1->setAttack(time*0.2);
-    eg2->setAttack(time*0.3);
-    eg1->setDecay(time*0.18);
+    eg1->setAttack(time*0.2f);
+    eg2->setAttack(time*0.3f);
+    eg1->setDecay(time*0.18f);
     // eg2->setDecay(time*0.2);
-    eg1->setRelease(time*1.2);
-    eg2->setRelease(time*1.6);
+    eg1->setRelease(time*1.2f);
+    eg2->setRelease(time*1.6f);
     lfo->setFrequency(1/time);
   }
   void setFrequency(float freq){
@@ -177,21 +177,21 @@ public:
     }
   }
   void processAudio(AudioBuffer &buf){
-    float tune = getParameterValue(PARAMETER_A)*4.0-4.0;
+    float tune = getParameterValue(PARAMETER_A)*4.0f-4.0f;
     float time = getParameterValue(PARAMETER_B);
     float lfo = getParameterValue(PARAMETER_C);
     float gain = getParameterValue(PARAMETER_D)*2;
-    resonance = getParameterValue(PARAMETER_E)*4 + 0.7;
+    resonance = getParameterValue(PARAMETER_E)*4 + 0.7f;
     pad[0]->setResonance(resonance);
     pad[1]->setResonance(resonance);
     pad[2]->setResonance(resonance);
     pad[0]->setTime(time);
-    pad[1]->setTime(time*1.38);
-    pad[2]->setTime(time*1.83);
+    pad[1]->setTime(time*1.38f);
+    pad[2]->setTime(time*1.83f);
     pad[0]->setModulationAmount(lfo);
     pad[1]->setModulationAmount(lfo);
     pad[2]->setModulationAmount(lfo);
-    bool gt = getParameterValue(PARAMETER_AA) > 0.2;
+    bool gt = getParameterValue(PARAMETER_AA) > 0.2f;
     // gate(isButtonPressed(PUSHBUTTON), getSamplesSinceButtonPressed(PUSHBUTTON));
     gate(gt, 0);
     FloatArray left = buf.getSamples(LEFT_CHANNEL);
@@ -214,22 +214,22 @@ public:
     left.multiply(gain);
 
     static float lfo1 = 0;
-    if(lfo1 > 1.0){
+    if(lfo1 > 1.0f){
       lfo1 = 0;
     }else{
     }
     // lfo1 += 2 * getBlockSize() / getSampleRate();
-    float tempo = getParameterValue(PARAMETER_G)*4+0.01;
+    float tempo = getParameterValue(PARAMETER_G)*4+0.01f;
     lfo1 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AG, lfo1*0.4);
+    setParameterValue(PARAMETER_AG, lfo1*0.4f);
     static float lfo2 = 0;
-    if(lfo2 > 1.0){
+    if(lfo2 > 1.0f){
       lfo2 = 0;
     }else{
     }
-    tempo = getParameterValue(PARAMETER_H)*4+0.01;
+    tempo = getParameterValue(PARAMETER_H)*4+0.01f;
     lfo2 += tempo * getBlockSize() / getSampleRate();
-    setParameterValue(PARAMETER_AH, lfo2*0.4);
+    setParameterValue(PARAMETER_AH, lfo2*0.4f);
   }
 };
 

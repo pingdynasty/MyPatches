@@ -18,12 +18,12 @@ public:
     registerParameter(PARAMETER_D, "Gain");
   }
   void processAudio(AudioBuffer &buffer){
-    float tune = getParameterValue(PARAMETER_A)*8.0 - 4.0;
+    float tune = getParameterValue(PARAMETER_A)*8.0f - 4.0f;
     float detune = getParameterValue(PARAMETER_B);
     float mix = getParameterValue(PARAMETER_C);
     float gain = getParameterValue(PARAMETER_D);
-    gain = gain*gain*1.2;
-    gain *= 0.2+mix*0.8;
+    gain = gain*gain*1.2f;
+    gain *= 0.2f+mix*0.8f;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     saw.setMix(mix);
@@ -34,7 +34,7 @@ public:
     saw.getSamples(left);
     for(int i=0; i<buffer.getSize(); ++i){
       float amp = hz.sampleToVolts(right[i]);
-      amp = gain + amp*amp*0.5;
+      amp = gain + amp*amp*0.5f;
       left[i] *= amp;
       right[i] = -left[i];
     }

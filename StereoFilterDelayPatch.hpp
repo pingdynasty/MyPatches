@@ -34,7 +34,7 @@ private:
   SmoothFloat inputgain;
   bool locked = false;
 public:
-  StereoFilterDelayPatch() : max_delay(getSampleRate()*0.5) {
+  StereoFilterDelayPatch() : max_delay(getSampleRate()*0.5f) {
     registerParameter(PARAMETER_A, "Delay");
     registerParameter(PARAMETER_B, "Feedback");
     registerParameter(PARAMETER_C, "Filter");
@@ -95,13 +95,13 @@ public:
     // parameters
     lfo->clock(getBlockSize());
     lfo->adjustSpeed(getParameterValue(PARAMETER_A));
-    float fb = getParameterValue(PARAMETER_B)*1.1;
+    float fb = getParameterValue(PARAMETER_B)*1.1f;
     float mix = getParameterValue(PARAMETER_D);
     float exp = getParameterValue(PARAMETER_E);
     float fc = noteToFrequency(getParameterValue(PARAMETER_C)*84+36);
     fc = std::clamp(fc * (1 - exp), 65.41f, 8372.02f); // C2 to C9
     delay_samples = lfo->getPeriodInSamples();
-    float modulation = lfo->generate()*0.5+0.5;
+    float modulation = lfo->generate()*0.5f+0.5f;
     setButton(GREEN_BUTTON, modulation*4096);
     setParameterValue(PARAMETER_F, modulation);
     setParameterValue(PARAMETER_G, 1 - modulation);

@@ -11,9 +11,9 @@ void initMidiNotes(){
     midiNoteFrequencies[i] = -1.;
   midiNoteFrequencies[69] = 440.;		
   for (i = 69 - 12; i >= 0; i -= 12)
-    midiNoteFrequencies[i] = midiNoteFrequencies[i + 12] / 2.;
+    midiNoteFrequencies[i] = midiNoteFrequencies[i + 12] / 2.f;
   for (i = 69 + 12; i < 128; i += 12)
-    midiNoteFrequencies[i] = midiNoteFrequencies[i - 12] * 2.;
+    midiNoteFrequencies[i] = midiNoteFrequencies[i - 12] * 2.f;
   float coef = pow(2.0, 1. / 12.);
   for (i = 1; i < 128; i++)
     if (midiNoteFrequencies[i - 1] > 0 && midiNoteFrequencies[i] < 0)
@@ -315,7 +315,7 @@ public:
     void startNote (const int midiNoteNumber, const float velocity)
     {
         currentAngle = 0.0;
-        level = velocity * 0.15;
+        level = velocity * 0.15f;
         tailOff = 0.0;
 
         double cyclesPerSample = getMidiNoteInHertz (midiNoteNumber) / sampleRate;
@@ -333,7 +333,7 @@ public:
         timestretch = .01f * mem_time * params [PPAR(noteNumber, PP_MAIN_STRETCH)].getValueMapped ();
         timestretch = jmin (10.f, jmax (0.2f, timestretch));
 
-        DGain = (float) pow (10.0, 0.05 * params [PPAR(noteNumber, PP_MAIN_GAIN)].getValueMapped ());
+        DGain = (float) pow (10.0f, 0.05f * params [PPAR(noteNumber, PP_MAIN_GAIN)].getValueMapped ());
 
         MasterTune = params [PPAR(noteNumber, PP_MAIN_TUNING)].getValueMapped ();
         MasterTune = (float)pow(1.0594631f, MasterTune + mem_tune);
@@ -377,7 +377,7 @@ public:
         envpts[1][0][5] = -1;
 
         F1 = MasterTune * TwoPi * params [PPAR(noteNumber, PP_TONE_F1)].getValueMapped () / sampleRate;
-        if (fabs (F1) < 0.001f) F1 = 0.001f; // to prevent overtone ratio div0
+        if (fabsf (F1) < 0.001f) F1 = 0.001f; // to prevent overtone ratio div0
         F2 = MasterTune * TwoPi * params [PPAR(noteNumber, PP_TONE_F2)].getValueMapped () / sampleRate;
         Fsync = F2;
         TDroopRate = params [PPAR(noteNumber, PP_TONE_DROOP)].getValueMapped ();
@@ -547,7 +547,7 @@ public:
         BFStep2 = params [PPAR(noteNumber, PP_NBA2_DF)].getIntValueMapped ();
         BQ2 = (float) BFStep2;
         BQ2 = BQ2 * BQ2 / (10000.f - 6600.f * ((float) sqrt(BF2) - 0.19f));
-        BFStep2 = 1 + (int)((40 - (BFStep2 / 2.5)) / (BQ2 + 1 + (1 * BF2)));
+        BFStep2 = 1 + (int)((40 - (BFStep2 / 2.5f)) / (BQ2 + 1 + (1 * BF2)));
 
         // DISTORTION --------------
         chkOn[5] = params [PPAR(noteNumber, PP_NOIZ_ON)].getIntValueMapped (); DiON = chkOn[5];
@@ -984,7 +984,7 @@ private:
       endEnv = envpts[e][1][(long)(envData[e][PNT] + 1.f)] * 0.01f;          //next level
 
       dT = envData[e][NEXTT] - (float)t;
-      if(dT < 1.0)
+      if(dT < 1.0f)
         dT = 1.0;
 
       envData[e][dENV] = (endEnv - envData[e][ENV]) / dT;
@@ -1005,7 +1005,7 @@ private:
                  if (w > 1.f) w = 2.f - w;                                              break; //tri
         case 3:  w = ph - TwoPi * (float)(int)(ph / TwoPi);                        
                  w = (0.3183098f * w) - 1.f;                                            break; //saw
-        default: w = (sin (fmod (ph, TwoPi)) > 0.0) ? 1.f: -1.f;                        break; //square
+        default: w = (sin (fmod (ph, TwoPi)) > 0.0f) ? 1.f: -1.f;                        break; //square
       }         
        
       return w;

@@ -207,8 +207,8 @@ public:
   void processAudio(AudioBuffer &buffer) {
     float gain = getParameterValue(PARAMETER_A)*1000+1;
     float hpfc = getParameterValue(PARAMETER_B)*10+10;
-    float q = getParameterValue(PARAMETER_C)*20+0.707;
-    float alpha = getParameterValue(PARAMETER_D)*0.8+0.2;
+    float q = getParameterValue(PARAMETER_C)*20+0.707f;
+    float alpha = getParameterValue(PARAMETER_D)*0.8f+0.2f;
     for(size_t ch=0; ch<buffer.getChannels(); ++ch){
       FloatArray samples = buffer.getSamples(ch);
       processor[ch]->setParameters(gain, hpfc, q, alpha);      

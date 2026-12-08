@@ -44,8 +44,8 @@ public:
   }
   void setWaveshape(float shape){
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     osc.setShape(shape);
@@ -65,7 +65,7 @@ public:
     filter->setLowPass(fc*sr, q); // fc is a fraction of the sample rate; filter wants Hz
     osc.generate(samples);
     filter->process(samples);
-    samples.multiply(gain*(0.8-q*0.2)); // gain compensation for high q
+    samples.multiply(gain*(0.8f-q*0.2f)); // gain compensation for high q
     env.attenuate(samples);
   }
 };
@@ -150,7 +150,7 @@ public:
 
   void setParameters(float shape, float fc, float q, float attack, float release, float pb){
     for(int i=0; i<VOICES; ++i){
-      float freq = 440.0f*exp2f((notes[i]-69 + pb*2)/12.0);
+      float freq = 440.0f*exp2f((notes[i]-69 + pb*2)/12.0f);
       voice[i]->setFrequency(freq);
       voice[i]->setWaveshape(shape);
       voice[i]->setFilter(fc, q);
@@ -195,17 +195,17 @@ public:
   }
   void processAudio(AudioBuffer &buffer) {
     float shape = getParameterValue(PARAMETER_A)*2;
-    float cutoff = getParameterValue(PARAMETER_B)*0.48 + 0.01;
-    float q = getParameterValue(PARAMETER_C)*3+0.75;
+    float cutoff = getParameterValue(PARAMETER_B)*0.48f + 0.01f;
+    float q = getParameterValue(PARAMETER_C)*3+0.75f;
     float df = getParameterValue(PARAMETER_D)*4;
-    cutoff += getParameterValue(PARAMETER_F)*0.25; // MIDI CC1/Modulation
+    cutoff += getParameterValue(PARAMETER_F)*0.25f; // MIDI CC1/Modulation
     float pitchbend = getParameterValue(PARAMETER_G); // MIDI Pitchbend
     int di = (int)df;
     float attack, release;
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s

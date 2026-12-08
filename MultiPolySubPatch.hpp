@@ -48,7 +48,7 @@ private:
   void take(uint8_t idx, uint8_t note, uint16_t velocity, uint16_t samples){
     notes[idx] = note;
     allocation[idx] = TAKEN;
-    float gain = velocity*velocity/16129.0f + 0.1;
+    float gain = velocity*velocity/16129.0f + 0.1f;
     gain *= 1.0f/VOICES;
     voice[idx]->setGain(gain);
     voice[idx]->setGate(true, samples);
@@ -148,7 +148,7 @@ public:
       bend[i].update();
       pressure[i].update();
       modulation[i].update();
-      float freq = 440.0f*exp2f((notes[i]+basenote + bend[i]*PITCHBEND_RANGE)/12.0);
+      float freq = 440.0f*exp2f((notes[i]+basenote + bend[i]*PITCHBEND_RANGE)/12.0f);
       voice[i]->setFrequency(freq);
       shape = max(0.0f, min(1.999f, shape+pressure[i]));
       voice[i]->setWaveshape(shape);
@@ -233,25 +233,25 @@ public:
       // pb = msg.getPitchBend()/8192.0f;
     }else if(msg.isChannelPressure()){
       // Channel Pressure (for finger pressure)
-      voices.setPressureForChannel(msg.getChannel(), msg.getChannelPressure()/127.0f*0.5);
+      voices.setPressureForChannel(msg.getChannel(), msg.getChannelPressure()/127.0f*0.5f);
     }else if(msg.isControlChange()){
       if(msg.getControllerNumber() == 0x4a){
 	// CC74 (for Y-axis movement)
-	voices.setModulationForChannel(msg.getChannel(), msg.getControllerValue()/127.0f*0.125);
+	voices.setModulationForChannel(msg.getChannel(), msg.getControllerValue()/127.0f*0.125f);
 	// mod = msg.getControllerValue()/127.0f;
       }
     }
   }
   void setBasenote(float note){
-    int i = (int)(note+0.5);
-    if(abs(note-i) < 0.8)
+    int i = (int)(note+0.5f);
+    if(abs(note-i) < 0.8f)
       basenote = note;
   }
     
   void processAudio(AudioBuffer &buffer) {
     setBasenote(getParameterValue(PARAMETER_A)*24 - 81);
-    float cutoff = getParameterValue(PARAMETER_B)*0.48 + 0.01;
-    float q = getParameterValue(PARAMETER_C)*3+0.75;
+    float cutoff = getParameterValue(PARAMETER_B)*0.48f + 0.01f;
+    float q = getParameterValue(PARAMETER_C)*3+0.75f;
     float df = getParameterValue(PARAMETER_D)*4;
     // cf += mod*0.25; // getParameterValue(PARAMETER_F)*0.25; // MIDI CC1/Modulation
     // cf = max(0.001, min(0.499, cf));
@@ -264,7 +264,7 @@ public:
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s

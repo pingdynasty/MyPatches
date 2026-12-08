@@ -12,18 +12,18 @@
  * Select between three inversions of each triad: Diminished, Minor, Major and Augmented.
  * ref: https://en.wikipedia.org/wiki/Triad_(music)
  */
-#define SEMI    (1.0/12)
-#define WHOLE   (2.0/12)
+#define SEMI    (1.0f/12)
+#define WHOLE   (2.0f/12)
 #define TRIADS 5
 
 #if VOICES == 1
-#define GAINFACTOR 0.5
+#define GAINFACTOR 0.5f
 #elif VOICES == 2
-#define GAINFACTOR 0.3
+#define GAINFACTOR 0.3f
 #elif VOICES == 3
-#define GAINFACTOR 0.3
+#define GAINFACTOR 0.3f
 #elif VOICES == 4
-#define GAINFACTOR 0.2
+#define GAINFACTOR 0.2f
 #endif
 
 static const float TRIAD_SEMITONES[TRIADS][5] = {
@@ -98,10 +98,10 @@ public:
   }
   void setFrequency(float freq){
     for(int i=0; i<3; ++i){
-      float frequency = freq * (1.0+TRIAD_SEMITONES[triad][i+inversion]*1/12.0);
+      float frequency = freq * (1.0f+TRIAD_SEMITONES[triad][i+inversion]*1/12.0f);
       osc[i]->setFrequency(frequency);
     }
-    sine->setFrequency(freq*0.5);
+    sine->setFrequency(freq*0.5f);
   }
   void setChord(int triad, int inversion=0){
     this->triad = triad;
@@ -118,8 +118,8 @@ public:
     q = fq;
   }
   void setShape(float shape){
-    float pwm = shape > 1.0 ? 0.48*shape : 0.48;
-    shape = shape > 1.0 ? 1.0 : shape;
+    float pwm = shape > 1.0f ? 0.48f*shape : 0.48f;
+    shape = shape > 1.0f ? 1.0f : shape;
     for(int i=0; i<3; ++i){
       osc[i]->setShape(shape);
       osc[i]->setPulseWidth(pwm);      
@@ -163,7 +163,7 @@ public:
       setFilter(value*8000+10, q);
       break;
     case PARAMETER_FILTER_Q:
-      setFilter(fc, value*2+0.1);
+      setFilter(fc, value*2+0.1f);
       break;
     case PARAMETER_SUBOSC:
       setSub(value*2);

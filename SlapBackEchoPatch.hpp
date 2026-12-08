@@ -28,12 +28,12 @@ public:
     CircularBuffer::destroy(delayBuffer);
   }
   void processAudio(AudioBuffer &buffer){
-    float time = 0.05+0.95*getParameterValue(PARAMETER_A);
+    float time = 0.05f+0.95f*getParameterValue(PARAMETER_A);
     float newDelay = time*(delayBuffer->getSize()-1);
     int size = buffer.getSize();
     float incr = (newDelay - delay)/size;
     float mix = getParameterValue(PARAMETER_D);
-    float nmix = 1.0-mix;
+    float nmix = 1.0f-mix;
     float* left = buffer.getSamples(0);
     float* right = buffer.getSamples(1);
     for(int n = 0; n < size; n++){

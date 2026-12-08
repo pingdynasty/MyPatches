@@ -4,7 +4,7 @@
 #include "Patch.h"
 #include "OpenWareLibrary.h"
 #define SAMPLENAME "sample1.wav"
-#define MIDDLE_C 261.6
+#define MIDDLE_C 261.6f
 
 #define MIDI_VOICES 8
 
@@ -36,10 +36,10 @@ public:
     pos = 0.0f;
   }
   void setPhase(float phase){
-    pos = size*phase/(2*M_PI);
+    pos = size*phase/(2*float(M_PI));
   }
   float getPhase(){
-    return pos*2*M_PI/size;
+    return pos*2*float(M_PI)/size;
   }
   void increment(){
     pos += rate;
@@ -53,7 +53,7 @@ public:
     float low = data[idx];
     float high = data[idx+1];
     float frac = index - idx;
-    return low*frac + high*(1.0-frac);    
+    return low*frac + high*(1.0f-frac);    
   }
   float generate(float fm){
     return generate();
@@ -220,7 +220,7 @@ public:
 
   void setParameters(float attack, float release, float pb){
     for(int i=0; i<VOICES; ++i){
-      float freq = 440.0f*exp2f((notes[i]-69 + pb*2)/12.0);
+      float freq = 440.0f*exp2f((notes[i]-69 + pb*2)/12.0f);
       voice[i]->setFrequency(freq);
       voice[i]->setEnvelope(attack, release);
     }
@@ -282,10 +282,10 @@ public:
     pitchbend += getParameterValue(PARAMETER_A);
     float attack = 0.0f;
     float release = 0.0f;
-    if(env < 0.5)
-      attack = 2*(0.5 - env);
+    if(env < 0.5f)
+      attack = 2*(0.5f - env);
     else
-      release = 2*(env - 0.5);
+      release = 2*(env - 0.5f);
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     FloatArray right = buffer.getSamples(RIGHT_CHANNEL);
     voices.setParameters(attack, release, pitchbend);

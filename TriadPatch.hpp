@@ -52,23 +52,23 @@ public:
     int inversion = (getParameterValue(PARAMETER_B)*TRIADS-triad)*3;
     //    debugMessage("triad/inversion", triad, inversion);
     float tune = getParameterValue(PARAMETER_A);
-    tune = tune < 0.5 ? tune + 0.5 : tune * 2.0; // plus/minus one octave
+    tune = tune < 0.5f ? tune + 0.5f : tune * 2.0f; // plus/minus one octave
     float shape = getParameterValue(PARAMETER_C)*2;
-    float pwm = shape > 1.0 ? 0.48*shape : 0.48;
-    shape = shape > 1.0 ? 1.0 : shape;
+    float pwm = shape > 1.0f ? 0.48f*shape : 0.48f;
+    shape = shape > 1.0f ? 1.0f : shape;
     FloatArray left = buffer.getSamples(LEFT_CHANNEL);
     zcc.process(left);
     freq = zcc.getFrequency()*tune;
     float rms = left.getRms();
-    if(rms > 0.1)
-      gain = rms*1.66/3.0;
+    if(rms > 0.1f)
+      gain = rms*1.66f/3.0f;
     else
       gain = 0.0;
     float wet = getParameterValue(PARAMETER_D);
-    float dry = 1.0-wet;
+    float dry = 1.0f-wet;
     left.multiply(dry);
     for(int i=0; i<3; ++i){
-      float frequency = freq * (1.0+TRIAD_SEMITONES[triad][i+inversion]*1/12.0);
+      float frequency = freq * (1.0f+TRIAD_SEMITONES[triad][i+inversion]*1/12.0f);
       osc[i].setShape(shape);
       osc[i].setPulseWidth(pwm);
       osc[i].setFrequency(frequency);

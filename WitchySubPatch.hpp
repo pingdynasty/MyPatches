@@ -50,8 +50,8 @@ public:
   }
   void setWaveshape(float shape){
     float pw = 0.5;
-    if(shape > 1.0){
-      pw += 0.49*(shape-1.0); // pw 0.5 to 0.99
+    if(shape > 1.0f){
+      pw += 0.49f*(shape-1.0f); // pw 0.5 to 0.99
       shape = 1.0; // square wave
     }
     osc.setShape(shape);
@@ -71,7 +71,7 @@ public:
     filter->setLowPass(fc, q);
     osc.generate(samples);
     filter->process(samples);
-    samples.multiply(gain*(0.8-q*0.2)); // gain compensation for high q
+    samples.multiply(gain*(0.8f-q*0.2f)); // gain compensation for high q
     env.process(samples, samples);
   }
 };
@@ -96,7 +96,7 @@ private:
       notes[ch] = note;
       allocation[ch] = TAKEN;
     // }
-    float gain = velocity*velocity/16129.0f + 0.1;
+    float gain = velocity*velocity/16129.0f + 0.1f;
     gain *= 1.0f/VOICES;
     voice[ch]->setGain(gain);
     voice[ch]->setGate(true, samples);
@@ -165,7 +165,7 @@ public:
 
   void setParameters(float shape, float fc, float q, float attack, float release, float pb){
     for(int i=0; i<VOICES; ++i){
-      float freq = 440.0f*exp2f((notes[i]+basenote + pb*PITCHBEND_RANGE)/12.0);
+      float freq = 440.0f*exp2f((notes[i]+basenote + pb*PITCHBEND_RANGE)/12.0f);
       voice[i]->setFrequency(freq);
       voice[i]->setWaveshape(shape);
       voice[i]->setFilter(fc, q);
@@ -242,7 +242,7 @@ public:
   WitchySubPatch() : voices(getSampleRate(), getBlockSize()),
 		     lfo1(getBlockRate()),
 		     lfo2(getBlockRate()),
-		     tempo1(getSampleRate()*0.5), tempo2(getSampleRate()*0.25) {
+		     tempo1(getSampleRate()*0.5f), tempo2(getSampleRate()*0.25f) {
     registerParameter(PARAMETER_A, "Pitch");
     registerParameter(PARAMETER_B, "Cutoff");
     registerParameter(PARAMETER_C, "Resonance");
@@ -315,15 +315,15 @@ public:
     }
   }
   void setBasenote(float note){
-    int i = (int)(note+0.5);
-    if(abs(note-i) < 0.8)
+    int i = (int)(note+0.5f);
+    if(abs(note-i) < 0.8f)
       basenote = note;
   }
     
   void processAudio(AudioBuffer &buffer) {
     setBasenote(getParameterValue(PARAMETER_A)*24 - 81);
     float cf = getParameterValue(PARAMETER_B)*12000 + 400;
-    float q = getParameterValue(PARAMETER_C)*3+0.75;
+    float q = getParameterValue(PARAMETER_C)*3+0.75f;
     float df = getParameterValue(PARAMETER_D)*4;
     cutoff = cf;
     float shape = getParameterValue(PARAMETER_E)*2;
@@ -334,7 +334,7 @@ public:
     switch(di){
       // a/d
     case 0: // l/s
-      attack = 1.0-df;
+      attack = 1.0f-df;
       release = 0.0;
       break;
     case 1: // s/s
@@ -363,12 +363,12 @@ public:
     tempo2.clock(getBlockSize());
     float rate = getSampleRate()/tempo1.getSamples();
     lfo1.setFrequency(rate);
-    setParameterValue(PARAMETER_F, lfo1.generate()*0.5+0.5);
-    setButton(BUTTON_E, lfo1.getPhase() < M_PI);
+    setParameterValue(PARAMETER_F, lfo1.generate()*0.5f+0.5f);
+    setButton(BUTTON_E, lfo1.getPhase() < float(M_PI));
     rate = getSampleRate()/tempo2.getSamples();
     lfo2.setFrequency(rate);
-    setParameterValue(PARAMETER_G, lfo2.generate()*0.5+0.5);
-    setButton(BUTTON_F, lfo2.getPhase() < M_PI);
+    setParameterValue(PARAMETER_G, lfo2.generate()*0.5f+0.5f);
+    setButton(BUTTON_F, lfo2.getPhase() < float(M_PI));
   }
 };
 

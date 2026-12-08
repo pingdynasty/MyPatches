@@ -92,7 +92,7 @@ public:
     // exclude first N measurements
     FloatArray sub = counts.subArray(POINTS_DISCARD, counts.getSize()-POINTS_DISCARD);
     float mean = sub.getMean();
-    if(mean > 0.0) // avoid divide by zero
+    if(mean > 0.0f) // avoid divide by zero
       return SR/mean;
     return FLT_EPSILON;
   }
