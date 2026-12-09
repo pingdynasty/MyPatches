@@ -6,7 +6,7 @@ class PizzicatorPatch : public Patch {
 private:
   VoltsPerOctave hzin;
   VoltsPerOctave hzout;
-  const float cent = 1/(12*1000); // One cent at 1V/Octave is apprx 0.83 mV
+  const float cent = 1.0f/(12*1000); // One cent at 1V/Octave is apprx 0.83 mV
   const float semitone = 1/12.0f;
 
   /*

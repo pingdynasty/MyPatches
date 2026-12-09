@@ -6,7 +6,7 @@ public:
 public:
   WitchLFO(float sr, size_t limit, MorphingOscillator* osc): TapTempoOscillator(sr, limit, osc) {}
   void select(Shape shape){
-    select(shape / NOF_SHAPES);
+    select(float(shape) / (NOF_SHAPES - 1)); // morph() spans the NOF_SHAPES oscillators over 0 to 1
   }
   void select(float value){
     oscillator->morph(value);
