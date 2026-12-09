@@ -442,14 +442,14 @@ void reverbSetParam(reverbBlock* this_reverb, float fSampleRate, float fPercentW
 
 void Delay(delayBlock* this_delay, float* input)
 {
-	register float*		output		= &(this_delay->output[0]);
-	register float*		delay_ptr	= this_delay->buffer_base;
-	register int		index_mask	= this_delay->index_mask;
-	register int		index		= this_delay->input_index;
+	float*		output		= &(this_delay->output[0]);
+	float*		delay_ptr	= this_delay->buffer_base;
+	int		index_mask	= this_delay->index_mask;
+	int		index		= this_delay->input_index;
     
 	delay_ptr += index;
 	
-	for(register int i=CHUNK_SIZE; i>0; i--)
+	for(int i=CHUNK_SIZE; i>0; i--)
 	{
 		*delay_ptr++ = *input++;						// no wrapping nor masking necessary because input index should always start as a multiple of CHUNK_SIZE
 	}
@@ -457,7 +457,7 @@ void Delay(delayBlock* this_delay, float* input)
 	index -=  this_delay->delay_samples;				// go to first delayed sample
 	delay_ptr = this_delay->buffer_base;
 	
-	for(register int i=CHUNK_SIZE; i>0; i--)
+	for(int i=CHUNK_SIZE; i>0; i--)
 	{
 		index &= index_mask;							// must wrap index and
 		*output++ = delay_ptr[index++];					//                     reference from buffer base every sample
@@ -478,16 +478,16 @@ void Delay(delayBlock* this_delay, float* input)
 //
 void Filter(filterBlock* this_filter, float* input)
 {
-	register float*	output	= &(this_filter->output[0]);
+	float*	output	= &(this_filter->output[0]);
     
-	register float	b0 = this_filter->b0;				// feedforward coefficient
-	register float	a1 = this_filter->a1;				// feedback coefficient
+	float	b0 = this_filter->b0;				// feedforward coefficient
+	float	a1 = this_filter->a1;				// feedback coefficient
 	
-	register float 	y1 = this_filter->y1;				// previous output
+	float 	y1 = this_filter->y1;				// previous output
     
-	register float	output_sample = y1;					// now is previous output sample, y[n-1]
+	float	output_sample = y1;					// now is previous output sample, y[n-1]
 	
-	for (register int i=CHUNK_SIZE; i>0; i--)
+	for (int i=CHUNK_SIZE; i>0; i--)
 	{
 		y1 += b0 * (*input++);							// y[n-1] + b0*x[n]
 		y1 += a1 * output_sample;						// y[n-1] + b0*x[n] + a1*y[n-1]
@@ -501,9 +501,9 @@ void Filter(filterBlock* this_filter, float* input)
 
 #define BEGIN_ROW(source_signal)										\
 input_ptr = source_signal;						\
-for(register int i=0; i<CHUNK_SIZE; i++)		\
+for(int i=0; i<CHUNK_SIZE; i++)		\
 {												\
-register float	acc = *input_ptr++;
+float	acc = *input_ptr++;
 
 #define	PLUS_ONE(in_ptr)	acc += *in_ptr++;
 #define	MINUS_ONE(in_ptr)	acc -= *in_ptr++;
@@ -526,16 +526,16 @@ void BigJotReverb(reverbBlock* this_reverb, float* left_input, float* right_inpu
 	Delay(&(this_reverb->left_predelay), left_input);
 	Delay(&(this_reverb->right_predelay), right_input);
 	
-	register float*	x0 = &(this_reverb->LPF0.output[0]);
-	register float*	x1 = &(this_reverb->LPF1.output[0]);
-	register float*	x2 = &(this_reverb->LPF2.output[0]);
-	register float*	x3 = &(this_reverb->LPF3.output[0]);
-	register float*	x4 = &(this_reverb->LPF4.output[0]);
-	register float*	x5 = &(this_reverb->LPF5.output[0]);
-	register float*	x6 = &(this_reverb->LPF6.output[0]);
-	register float*	x7 = &(this_reverb->LPF7.output[0]);
+	float*	x0 = &(this_reverb->LPF0.output[0]);
+	float*	x1 = &(this_reverb->LPF1.output[0]);
+	float*	x2 = &(this_reverb->LPF2.output[0]);
+	float*	x3 = &(this_reverb->LPF3.output[0]);
+	float*	x4 = &(this_reverb->LPF4.output[0]);
+	float*	x5 = &(this_reverb->LPF5.output[0]);
+	float*	x6 = &(this_reverb->LPF6.output[0]);
+	float*	x7 = &(this_reverb->LPF7.output[0]);
 	
-	register float*	input_ptr = 0;							// needed for macro expansions below
+	float*	input_ptr = 0;							// needed for macro expansions below
 	
 	BEGIN_ROW(&(this_reverb->left_predelay.output[0]))
 	PLUS_ONE(x0)
@@ -626,13 +626,13 @@ void BigJotReverb(reverbBlock* this_reverb, float* left_input, float* right_inpu
 	END_ROW(this_reverb->node7)
     
 	
-	register float*	input = left_input;
-	register float*	output = &(this_reverb->left_output[0]);
-	register float	reverb_output_state = this_reverb->left_reverb_state;
-	for (register int i=CHUNK_SIZE; i>0; i--)
+	float*	input = left_input;
+	float*	output = &(this_reverb->left_output[0]);
+	float	reverb_output_state = this_reverb->left_reverb_state;
+	for (int i=CHUNK_SIZE; i>0; i--)
 	{
-		register float reverb_output = *(x0++) + *(x2++) + *(x4++) + *(x6++);
-		register float output_acc = this_reverb->dry_coef * (*input++);
+		float reverb_output = *(x0++) + *(x2++) + *(x4++) + *(x6++);
+		float output_acc = this_reverb->dry_coef * (*input++);
 		output_acc += this_reverb->wet_coef0 * reverb_output;
 		output_acc += this_reverb->wet_coef1 * reverb_output_state;
 		*output++ = output_acc;
@@ -644,10 +644,10 @@ void BigJotReverb(reverbBlock* this_reverb, float* left_input, float* right_inpu
 	input = right_input;
 	output = &(this_reverb->right_output[0]);
 	reverb_output_state = this_reverb->right_reverb_state;
-	for (register int i=CHUNK_SIZE; i>0; i--)
+	for (int i=CHUNK_SIZE; i>0; i--)
 	{
-		register float reverb_output = *(x1++) + *(x3++) + *(x5++) + *(x7++);
-		register float output_acc = this_reverb->dry_coef * (*input++);
+		float reverb_output = *(x1++) + *(x3++) + *(x5++) + *(x7++);
+		float output_acc = this_reverb->dry_coef * (*input++);
 		output_acc += this_reverb->wet_coef0 * reverb_output;
 		output_acc += this_reverb->wet_coef1 * reverb_output_state;
 		*output++ = output_acc;

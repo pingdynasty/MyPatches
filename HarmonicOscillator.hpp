@@ -218,7 +218,7 @@ public:
   //    Setting of amplitudes for Glauber State by energy selector scroller
   void setGlauberState(float Nvalue){
         // AverageEnerg = EnergyConstant+0.0001+(10.0-0.1*(double)Nvalue );  // SETENERGY
-        AverageEnerg = EnergyConstant + 10.0d * Nvalue;  // SETENERGY
+        AverageEnerg = EnergyConstant + 10.0 * Nvalue;  // SETENERGY
 
     float Xx = sqrtf(AverageEnerg-EnergyConstant);
     float Xx2;
