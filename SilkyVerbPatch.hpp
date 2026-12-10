@@ -73,7 +73,6 @@ UPDATES:
 //       the delay lines then decrease exponentially in length.
 
 #define PRIME_NUMBER_TABLE_SIZE 7600
-uint32_t  primeNumberTable[PRIME_NUMBER_TABLE_SIZE];
 // the 7600th prime is 77351
 
 #define BUFFER_LIMIT 8192
@@ -155,8 +154,8 @@ public:
     y1 = b0*x + a1*y1; // b0*x[n] + a1*y[n-1]
     return y1;
   }
-  void set(float beta, float fDelaySamples, float fCutoffCoef){
-    float prime_value = FindNearestPrime(primeNumberTable, (int)fDelaySamples);
+  void set(uint32_t* prime_number_table, float beta, float fDelaySamples, float fCutoffCoef){
+    float prime_value = FindNearestPrime(prime_number_table, (int)fDelaySamples);
     // we subtract 1 CHUNK of delay, because this signal feeds back, causing an extra CHUNK delay
     delay_samples = prime_value - result.getSize();
     a1 = prime_value*fCutoffCoef;
@@ -192,6 +191,9 @@ class SilkyVerbPatch : public Patch {
   Node node5;
   Node node6;
   Node node7;
+
+  // a member, not a global: the patch object is allocated from the heap, a global would take 30 KB of patch RAM
+  uint32_t primeNumberTable[PRIME_NUMBER_TABLE_SIZE];
 
   FloatParameter size;
   FloatParameter time;
@@ -290,21 +292,21 @@ public:
     // 6.90775527898214 = logf(10^(60dB/20dB))  <-- fReverbTime is RT60
     float beta = -6.90775527898214f/fReverbTimeSamples;
   
-    node0.set(beta, fDelaySamples, fCutoffCoef);
+    node0.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node1.set(beta, fDelaySamples, fCutoffCoef);
+    node1.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node2.set(beta, fDelaySamples, fCutoffCoef);
+    node2.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node3.set(beta, fDelaySamples, fCutoffCoef);
+    node3.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node4.set(beta, fDelaySamples, fCutoffCoef);
+    node4.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node5.set(beta, fDelaySamples, fCutoffCoef);
+    node5.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA;
-    node6.set(beta, fDelaySamples, fCutoffCoef);
+    node6.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
     fDelaySamples *= ALPHA; 
-    node7.set(beta, fDelaySamples, fCutoffCoef);
+    node7.set(primeNumberTable, beta, fDelaySamples, fCutoffCoef);
 
     fPreDelaySamples = delaySamples();
     delayBufferL->write(left_input);
