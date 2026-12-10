@@ -155,7 +155,7 @@ private:
     else
       arp_mod=1.0f+pow((double)p_arp_mod, 2.0f)*10.0f;
     arp_time=0;
-    arp_limit=(int)(pow(1.0f-p_arp_speed, 2.0f)*20000+32);
+    arp_limit=(int)(powf(1.0f-p_arp_speed, 2.0f)*20000+32);
     if(p_arp_speed==1.0f)
       arp_limit=0;
     if(!restart)
@@ -163,16 +163,16 @@ private:
 	// reset filter
 	fltp=0.0f;
 	fltdp=0.0f;
-	fltw=pow(p_lpf_freq, 3.0f)*0.1f;
+	fltw=powf(p_lpf_freq, 3.0f)*0.1f;
 	fltw_d=1.0f+p_lpf_ramp*0.0001f;
-	fltdmp=5.0f/(1.0f+pow(p_lpf_resonance, 2.0f)*20.0f)*(0.01f+fltw);
+	fltdmp=5.0f/(1.0f+powf(p_lpf_resonance, 2.0f)*20.0f)*(0.01f+fltw);
 	if(fltdmp>0.8f) fltdmp=0.8f;
 	fltphp=0.0f;
-	flthp=pow(p_hpf_freq, 2.0f)*0.1f;
+	flthp=powf(p_hpf_freq, 2.0f)*0.1f;
 	flthp_d=1.0f+p_hpf_ramp*0.0003f;
 	// reset vibrato
 	vib_phase=0.0f;
-	vib_speed=pow(p_vib_speed, 2.0f)*0.01f;
+	vib_speed=powf(p_vib_speed, 2.0f)*0.01f;
 	vib_amp=p_vib_strength*0.5f;
 	// reset envelope
 	env_vol=0.0f;
@@ -182,9 +182,9 @@ private:
 	env_length[1]=(int)(p_env_sustain*p_env_sustain*100000.0f);
 	env_length[2]=(int)(p_env_decay*p_env_decay*100000.0f);
 
-	fphase=pow(p_pha_offset, 2.0f)*1020.0f;
+	fphase=powf(p_pha_offset, 2.0f)*1020.0f;
 	if(p_pha_offset<0.0f) fphase=-fphase;
-	fdphase=pow(p_pha_ramp, 2.0f)*1.0f;
+	fdphase=powf(p_pha_ramp, 2.0f)*1.0f;
 	if(p_pha_ramp<0.0f) fdphase=-fdphase;
 	iphase=abs((int)fphase);
 	ipp=0;
@@ -195,7 +195,7 @@ private:
 	  noise_buffer[i]=frnd(2.0f)-1.0f;
 
 	rep_time=0;
-	rep_limit=(int)(pow(1.0f-p_repeat_speed, 2.0f)*20000+32);
+	rep_limit=(int)(powf(1.0f-p_repeat_speed, 2.0f)*20000+32);
 	if(p_repeat_speed==0.0f)
 	  rep_limit=0;
       }
@@ -259,7 +259,7 @@ private:
 	if(env_stage==0)
 	  env_vol=(float)env_time/env_length[0];
 	if(env_stage==1)
-	  env_vol=1.0f+pow(1.0f-(float)env_time/env_length[1], 1.0f)*2.0f*p_env_punch;
+	  env_vol=1.0f+powf(1.0f-(float)env_time/env_length[1], 1.0f)*2.0f*p_env_punch;
 	if(env_stage==2)
 	  env_vol=1.0f-(float)env_time/env_length[2];
 
@@ -506,39 +506,39 @@ private:
   }
 
   void randomize(){
-    p_base_freq=pow(frnd(2.0f)-1.0f, 2.0f);
+    p_base_freq=powf(frnd(2.0f)-1.0f, 2.0f);
     if(rnd(1))
-      p_base_freq=pow(frnd(2.0f)-1.0f, 3.0f)+0.5f;
+      p_base_freq=powf(frnd(2.0f)-1.0f, 3.0f)+0.5f;
     p_freq_limit=0.0f;
-    p_freq_ramp=pow(frnd(2.0f)-1.0f, 5.0f);
+    p_freq_ramp=powf(frnd(2.0f)-1.0f, 5.0f);
     if(p_base_freq>0.7f && p_freq_ramp>0.2f)
       p_freq_ramp=-p_freq_ramp;
     if(p_base_freq<0.2f && p_freq_ramp<-0.05f)
       p_freq_ramp=-p_freq_ramp;
-    p_freq_dramp=pow(frnd(2.0f)-1.0f, 3.0f);
+    p_freq_dramp=powf(frnd(2.0f)-1.0f, 3.0f);
     p_duty=frnd(2.0f)-1.0f;
-    p_duty_ramp=pow(frnd(2.0f)-1.0f, 3.0f);
-    p_vib_strength=pow(frnd(2.0f)-1.0f, 3.0f);
+    p_duty_ramp=powf(frnd(2.0f)-1.0f, 3.0f);
+    p_vib_strength=powf(frnd(2.0f)-1.0f, 3.0f);
     p_vib_speed=frnd(2.0f)-1.0f;
     p_vib_delay=frnd(2.0f)-1.0f;
-    p_env_attack=pow(frnd(2.0f)-1.0f, 3.0f);
-    p_env_sustain=pow(frnd(2.0f)-1.0f, 2.0f);
+    p_env_attack=powf(frnd(2.0f)-1.0f, 3.0f);
+    p_env_sustain=powf(frnd(2.0f)-1.0f, 2.0f);
     p_env_decay=frnd(2.0f)-1.0f;
-    p_env_punch=pow(frnd(0.8f), 2.0f);
+    p_env_punch=powf(frnd(0.8f), 2.0f);
     if(p_env_attack+p_env_sustain+p_env_decay<0.2f)
       {
 	p_env_sustain+=0.2f+frnd(0.3f);
 	p_env_decay+=0.2f+frnd(0.3f);
       }
     p_lpf_resonance=frnd(2.0f)-1.0f;
-    p_lpf_freq=1.0f-pow(frnd(1.0f), 3.0f);
-    p_lpf_ramp=pow(frnd(2.0f)-1.0f, 3.0f);
+    p_lpf_freq=1.0f-powf(frnd(1.0f), 3.0f);
+    p_lpf_ramp=powf(frnd(2.0f)-1.0f, 3.0f);
     if(p_lpf_freq<0.1f && p_lpf_ramp<-0.05f)
       p_lpf_ramp=-p_lpf_ramp;
-    p_hpf_freq=pow(frnd(1.0f), 5.0f);
-    p_hpf_ramp=pow(frnd(2.0f)-1.0f, 5.0f);
-    p_pha_offset=pow(frnd(2.0f)-1.0f, 3.0f);
-    p_pha_ramp=pow(frnd(2.0f)-1.0f, 3.0f);
+    p_hpf_freq=powf(frnd(1.0f), 5.0f);
+    p_hpf_ramp=powf(frnd(2.0f)-1.0f, 5.0f);
+    p_pha_offset=powf(frnd(2.0f)-1.0f, 3.0f);
+    p_pha_ramp=powf(frnd(2.0f)-1.0f, 3.0f);
     p_repeat_speed=frnd(2.0f)-1.0f;
     p_arp_speed=frnd(2.0f)-1.0f;
     p_arp_mod=frnd(2.0f)-1.0f;
