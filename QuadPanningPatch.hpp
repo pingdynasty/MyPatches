@@ -84,7 +84,7 @@ public:
   }
 
   void setOutputParameters(unsigned int source, FloatArray gains){
-    if(source >= 3)
+    if(source >= numSources)
       return; // skipping outputs BE to BH (todo: remove!)
     for(unsigned int speaker = 0; speaker < numSpeakers; ++speaker){
       outputValues[source][speaker].lambda = lambda;

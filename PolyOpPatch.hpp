@@ -388,7 +388,7 @@ public:
     voice->setSampleRate(sr);
     return voice;
   }
-  static FourOpVoice* destroy(FourOpVoice* voice){
+  static void destroy(FourOpVoice* voice){
     delete voice;
   }
 };
@@ -534,7 +534,7 @@ public:
       allocator->voice[i] = FourOpVoice::create(sr);
     return allocator;
   }
-  static FourOpVoiceAllocator* destroy(FourOpVoiceAllocator* allocator){
+  static void destroy(FourOpVoiceAllocator* allocator){
     delete allocator;
   }
 };

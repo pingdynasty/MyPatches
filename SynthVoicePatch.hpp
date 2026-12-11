@@ -16,7 +16,7 @@ private:
 public:
   TriggerButton(Envelope* envelope) : 
     env(envelope), state(false){}
-  bool trigger(bool isOn, int delay = 0){
+  void trigger(bool isOn, int delay = 0){
     if(state != isOn && isOn)
       env->trigger(delay);
     state = isOn;
