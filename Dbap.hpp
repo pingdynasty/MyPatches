@@ -102,6 +102,7 @@ public:
   DbapSource* getSource(unsigned int source){
     if(source < numSources)
       return &sources[source];
+    return NULL;
   }
 
   void setSourcePosition(unsigned int source, float x, float y){

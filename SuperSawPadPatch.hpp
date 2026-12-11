@@ -161,11 +161,12 @@ public:
     pad[2] = new PadVoice(getSampleRate(), getBlockSize());
     buffer = FloatArray::create(getBlockSize());
   }
-  bool trigger(bool isOn, int delay = 0){
-    if(buttonstate != isOn && isOn)
+  void trigger(bool isOn, int delay = 0){
+    if(buttonstate != isOn && isOn){
       pad[0]->trigger(isOn, delay);
       pad[1]->trigger(isOn, delay);
       pad[2]->trigger(isOn, delay);
+    }
     buttonstate = isOn;
   }
   void gate(bool isOn, int delay){

@@ -27,7 +27,7 @@ public:
   void vocode(ComplexFloatArray modulator, ComplexFloatArray carrier, int bands, float smooth){
     int bandlength = (blocksize-2) / bands;
     int idx = 1; // skip first bin
-    float mag, prev;
+    float mag, prev = 0.0f;
     for(int band=0; band<bands; ++band){
       mag = 0.0f;
       for(int i=0; i<bandlength; ++i)
